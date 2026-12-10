@@ -1,236 +1,240 @@
 <!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>SHO OGATA — Producer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-    :root { --max: 1320px; --pad: clamp(20px, 4vw, 64px); }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: #fff; color: #111;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    header {
-      max-width: var(--max); margin: 0 auto;
-      padding: 48px var(--pad) clamp(120px, 15vw, 220px);
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 30px;
-    }
-    .name {
-      font-size: clamp(52px, 9vw, 132px);
-      font-weight: 400;
-      line-height: .86;
-      letter-spacing: -.065em;
-      white-space: nowrap;
-    }
-    .role {
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: .12em;
-      color: #555;
-      white-space: nowrap;
-    }
-    main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-    .work { margin: 0 0 clamp(110px, 14vw, 210px); }
-    .work-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 28px;
-      margin-bottom: 20px;
-    }
-    h2 {
-      margin: 0;
-      min-width: 0;
-      font-family: "Manrope", "Noto Sans JP", sans-serif;
-      font-size: clamp(20px, 2.55vw, 38px);
-      line-height: 1.12;
-      font-weight: 300;
-      letter-spacing: -.04em;
-      white-space: nowrap;
-    }
-    h2.jp {
-      font-family: "Noto Sans JP", "Manrope", sans-serif;
-      font-weight: 300;
-      letter-spacing: -.035em;
-      line-height: 1.2;
-    }
-    .index {
-      flex: 0 0 auto;
-      font-family: "Manrope", sans-serif;
-      font-size: 9px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: .12em;
-      color: #777;
-    }
-    .video {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      background: #eee; overflow: hidden;
-    }
-    .video iframe {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      border: 0;
-    }
-    .credits {
-      margin-top: 17px; display: grid;
-      grid-template-columns: 110px 1fr; gap: 5px 20px;
-      font-size: 11px; line-height: 1.6; letter-spacing: .015em;
-    }
-    .label { color: #777; letter-spacing: .06em; }
-    .value { color: #111; font-family: "Manrope", "Noto Sans JP", sans-serif; font-weight: 300; }
-    footer {
-      max-width: var(--max); margin: 0 auto;
-      padding: 0 var(--pad) 44px; font-size: 11px; color: #777;
-      display: flex; justify-content: space-between;
-    }
-    @media (max-width: 640px) {
-      header {
-        padding-top: 26px;
-        padding-bottom: 90px;
-        display: block;
-      }
-      .name {
-        font-size: clamp(50px, 16vw, 78px);
-        white-space: normal;
-      }
-      .role {
-        display: block;
-        margin-top: 18px;
-        font-size: 9px;
-      }
-      .work { margin-bottom: 100px; }
-      .work-head { align-items: baseline; gap: 12px; }
-      h2 { font-size: clamp(16px, 4.3vw, 24px); }
-      .credits { grid-template-columns: 88px 1fr; }
-      footer { padding-bottom: 28px; }
-    }
-  </style>
-
-  <style>
-    .top-nav {
-      font-family: "Manrope", sans-serif;
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .top-nav a { color:#111; text-decoration:none; }
-    .top-nav a:hover { opacity:.5; }
-    .about {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 20px var(--pad) 120px;
-      border-top: 1px solid #ddd;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      font-family: "Manrope", "Noto Sans JP", sans-serif;
-    }
-    .about h3 {
-      margin: 0;
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: .12em;
-    }
-    .about-copy {
-      font-size: clamp(20px, 2.2vw, 32px);
-      line-height: 1.35;
-      font-weight: 300;
-      letter-spacing: -.03em;
-    }
-    .about-copy p { margin: 0 0 8px; }
-    @media (max-width:640px) {
-      .about { grid-template-columns: 1fr; padding-bottom:80px; }
-    }
-  </style>
-
-</head>
-<body>
-
-  <header class="header-a">
-    <div class="name">SHO OGATA</div>
-    <div class="header-side">
-      <div class="role">PRODUCER / GEEK PICTURES INC.</div>
-      
-    </div>
-  </header>
-  <style>
-    .header-a {
-      max-width:var(--max); margin:0 auto;
-      padding:48px var(--pad) clamp(125px,15vw,220px);
-      display:flex; justify-content:space-between; align-items:flex-end; gap:40px;
-    }
-    .header-a .name {
-      font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
-      font-size:clamp(70px,10.2vw,150px); font-weight:400;
-      line-height:.82; letter-spacing:-.072em; white-space:nowrap;
-    }
-    .header-side { display:flex; align-items:flex-end; padding-bottom:4px; }
-    .header-a .role { font-size:9px; letter-spacing:.12em; white-space:nowrap; color:#555; }
-    @media(max-width:640px){
-      .header-a { display:block; padding-top:26px; padding-bottom:90px; }
-      .header-a .name { font-size:clamp(58px,17vw,82px); white-space:normal; }
-      .header-side { margin-top:22px; }
-      .header-a .role { display:block; margin:0; }
-    }
-  </style>
-
-
-  <main>
-    <section class="work">
-      <div class="work-head">
-        <h2>MASH Illumination Black Friday Sale</h2>
-        <div class="index">01</div>
-      </div>
-      <div class="video">
-        <iframe src="https://player.vimeo.com/video/1248250892?title=0&byline=0&portrait=0"
-          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div class="credits">
-        <div class="label">CLIENT</div><div class="value">マッシュスタイルラボ</div>
-        <div class="label">DIRECTOR</div><div class="value">山口えり花</div>
-      </div>
-    </section>
-
-    <section class="work">
-      <div class="work-head">
-        <h2 class="jp">赤いきつね緑のたぬき「おいしいワケ」篇 30秒</h2>
-        <div class="index">02</div>
-      </div>
-      <div class="video">
-        <iframe src="https://player.vimeo.com/video/1232265910?title=0&byline=0&portrait=0"
-          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div class="credits">
-        <div class="label">CLIENT</div><div class="value">東洋水産</div>
-        <div class="label">DIRECTOR</div><div class="value">中江和仁</div>
-      </div>
-    </section>
-
-    <section class="work">
-      <div class="work-head">
-        <h2 class="jp">agoda アゴダでゴーゴーだ！ 特撮篇 15秒</h2>
-        <div class="index">03</div>
-      </div>
-      <div class="video">
-        <iframe src="https://player.vimeo.com/video/1232263599?title=0&byline=0&portrait=0"
-          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      </div>
-      <div class="credits">
-        <div class="label">CLIENT</div><div class="value">agoda</div>
-        <div class="label">DIRECTOR</div><div class="value">川崎拓也</div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>SHO OGATA / PRODUCER</span>
-    <span>GEEK PICTURES INC.</span>
-  </footer>
-</body>
-</html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>SHO OGATA — Producer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://player.vimeo.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--max:1320px;--pad:clamp(20px,4vw,64px)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#111;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{max-width:var(--max);margin:0 auto;padding:48px var(--pad) clamp(125px,15vw,220px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.name{font-size:clamp(70px,10.2vw,150px);font-weight:400;line-height:.82;letter-spacing:-.072em;white-space:nowrap}.role{font-size:9px;letter-spacing:.12em;white-space:nowrap;color:#555;padding-bottom:4px}
+main{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}.work{margin:0 0 clamp(110px,14vw,210px)}.work-head{display:flex;justify-content:space-between;align-items:baseline;gap:28px;margin-bottom:20px}
+h2{margin:0;min-width:0;font-family:"Manrope","Noto Sans JP",sans-serif;font-size:clamp(20px,2.55vw,38px);line-height:1.12;font-weight:300;letter-spacing:-.04em;white-space:nowrap}h2.jp{font-family:"Noto Sans JP","Manrope",sans-serif;font-weight:300;letter-spacing:-.035em;line-height:1.2}
+.index{flex:0 0 auto;font-family:"Manrope",sans-serif;font-size:9px;font-variant-numeric:tabular-nums;letter-spacing:.12em;color:#777}.video{position:relative;width:100%;aspect-ratio:16/9;background:#eee;overflow:hidden}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credits{margin-top:17px;display:grid;grid-template-columns:110px 1fr;gap:5px 20px;font-size:11px;line-height:1.6;letter-spacing:.015em}.label{color:#777;letter-spacing:.06em}.value{color:#111;font-family:"Manrope","Noto Sans JP",sans-serif;font-weight:300}.award-label{margin-top:4px;color:#111}.award-value{margin-top:4px;font-family:"Manrope",sans-serif;font-weight:500;letter-spacing:.04em}
+footer{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 44px;font-size:11px;color:#777;display:flex;justify-content:space-between}
+@media(max-width:640px){header{display:block;padding-top:26px;padding-bottom:90px}.name{font-size:clamp(58px,17vw,82px);white-space:normal}.role{display:block;margin-top:22px;padding:0}.work{margin-bottom:100px}.work-head{align-items:baseline;gap:12px}h2{font-size:clamp(16px,4.3vw,24px)}.credits{grid-template-columns:88px 1fr}footer{padding-bottom:28px}}
+</style></head><body>
+<header><div class="name">SHO OGATA</div><div class="role">PRODUCER / GEEK PICTURES INC.</div></header>
+<main><section class="work">
+<div class="work-head"><h2 class='jp'>緑のたぬき推し越しそば2026 JUICE=JUICE</h2><div class="index">01</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1254183630?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">大岡春香</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2>MASH Illumination Black Friday Sale</h2><div class="index">02</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1248250892?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">マッシュスタイルラボ</div>
+<div class="label">DIRECTOR</div><div class="value">山口えり花</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>agoda アゴダでゴーゴーだ！ 特撮</h2><div class="index">03</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1232263599?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">agoda</div>
+<div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき おいしいワケ</h2><div class="index">04</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1232265910?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2>BIO HEAL BOH</h2><div class="index">05</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1231216235?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">CJ Japan</div>
+<div class="label">DIRECTOR</div><div class="value">小宮一郎</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>agoda アゴダでゴーゴーだ！ カッパ</h2><div class="index">06</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1232263612?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">agoda</div>
+<div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>TSUBAKI 艶生きる髪は、私のちから。</h2><div class="index">07</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1219437695?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">FineToday</div>
+<div class="label">DIRECTOR</div><div class="value">山本一磨</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>AKB48 名残り桜 MV</h2><div class="index">08</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179127375?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">AKB48</div>
+<div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>東急エンタメイト</h2><div class="index">09</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1231222850?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東急</div>
+<div class="label">DIRECTOR</div><div class="value">鈴木菜音</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2>Uber eats World Cup</h2><div class="index">10</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1231219688?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">Uber eats</div>
+<div class="label">DIRECTOR</div><div class="value">大江海</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>マイクポップコーン ひとりじめ</h2><div class="index">11</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179126373?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ジャパンフリトレー</div>
+<div class="label">DIRECTOR</div><div class="value">岩崎裕介</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2>Kenshi Yonezu - Plazma</h2><div class="index">12</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1049234067?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">米津玄師</div>
+<div class="label">DIRECTOR</div><div class="value">柳沢翔</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき 年末のつどい</h2><div class="index">13</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179130002?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>ANESSA とけあうハーモニー</h2><div class="index">14</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1066575670?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
+<div class="label">DIRECTOR</div><div class="value">堀田英仁</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>ANESSA これが、パーフェクトUV</h2><div class="index">15</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1066575751?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
+<div class="label">DIRECTOR</div><div class="value">堀田英仁</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>素材と環境でワクワクする未来を</h2><div class="index">16</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179127007?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">新日本電工</div>
+<div class="label">DIRECTOR</div><div class="value">大江海</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>ANESSA DaySerum 太陽を味方につける</h2><div class="index">17</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/919411821?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
+<div class="label">DIRECTOR</div><div class="value">安田大地</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない</h2><div class="index">18</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/919414080?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
+<div class="label">DIRECTOR</div><div class="value">安田大地</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>不二家 さ、前をミルキー！</h2><div class="index">19</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/809712232?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">FUJIYA</div>
+<div class="label">DIRECTOR</div><div class="value">渡邉直</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>スプリングバレー シルクエール 幕開け</h2><div class="index">20</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/790806672?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">KIRIN</div>
+<div class="label">DIRECTOR</div><div class="value">田中秀幸</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special Ver.)</h2><div class="index">21</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179128547?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">Google</div>
+<div class="label">DIRECTOR</div><div class="value">篠田利隆</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>夢役者たち、失業する。</h2><div class="index">22</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/952287194?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">コアラマットレス</div>
+<div class="label">CD</div><div class="value">杉井すみれ</div>
+<div class="label">DIRECTOR</div><div class="value">川崎拓也</div>
+<div class="label award-label">AWARD</div><div class="value award-value">BOVA2024 GOLD</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>チキンラーメンアクマのキムラー</h2><div class="index">23</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887863?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">日清</div>
+<div class="label">DIRECTOR</div><div class="value">鎌谷聡次郎</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>オーサムシティクラブ クリーミージェラート</h2><div class="index">24</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888002?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ハーゲンダッツ</div>
+<div class="label">DIRECTOR</div><div class="value">池田一真</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>チキンベル奏者の崩壊</h2><div class="index">25</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888213?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
+<div class="label">DIRECTOR</div><div class="value">八木敏幸</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>鶏と蛇と豚 MV</h2><div class="index">26</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888364?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">椎名林檎</div>
+<div class="label">DIRECTOR</div><div class="value">児玉裕一</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>LUX 私をすすめるのは、私。</h2><div class="index">27</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887267?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">Unilever</div>
+<div class="label">DIRECTOR</div><div class="value">渡邊哲</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>5G 登場</h2><div class="index">28</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887296?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">Softbank</div>
+<div class="label">DIRECTOR</div><div class="value">柿本ケンサク</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>異能</h2><div class="index">29</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887432?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">WOWOW</div>
+<div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>大縄跳び</h2><div class="index">30</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887459?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">WOWOW</div>
+<div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>Diane 出会い</h2><div class="index">31</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887063?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2>iPhone</h2><div class="index">32</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887368?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">Softbank</div>
+<div class="label">DIRECTOR</div><div class="value">辻川幸一郎</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>スカルプD ミノキ兄弟 出会い</h2><div class="index">33</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887637?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
+<div class="label">DIRECTOR</div><div class="value">井口弘一</div>
+<div class="label award-label">AWARD</div><div class="value award-value">ACC GRANDPRIX</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>BOSS 30th また朝がくる</h2><div class="index">34</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/790807319?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">サントリー</div>
+<div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>NEWS DIG 大雨警報篇</h2><div class="index">35</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1018550703?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">TBS</div>
+<div class="label">DIRECTOR</div><div class="value">泉田岳</div></div>
+</section>
+<section class="work">
+<div class="work-head"><h2 class='jp'>ファミマのあの曲で会話</h2><div class="index">36</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888335?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
+<div class="label">DIRECTOR</div><div class="value">永井聡</div></div>
+</section></main>
+<footer><span>SHO OGATA / PRODUCER</span><span>GEEK PICTURES INC.</span></footer>
+</body></html>
