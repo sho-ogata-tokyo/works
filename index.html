@@ -45,9 +45,9 @@ main,header,footer{position:relative}
 <script>
 (()=>{const cache=new Map(), cards=[...document.querySelectorAll('[data-vimeo]')], unique=[...new Set(cards.map(c=>c.dataset.vimeo).filter(Boolean))];let cur=0;async function get(id){if(cache.has(id))return cache.get(id);let r=await fetch('https://vimeo.com/api/oembed.json?url='+encodeURIComponent('https://vimeo.com/'+id)+'&width=480');if(!r.ok)throw 0;let d=await r.json();cache.set(id,d.thumbnail_url);return d.thumbnail_url}function apply(id,u){document.querySelectorAll('[data-vimeo="'+id+'"] img').forEach(im=>{if(!im.src){im.onload=()=>im.classList.add('loaded');im.src=u}})}async function worker(){while(cur<unique.length){let id=unique[cur++];try{apply(id,await get(id))}catch(e){}}}Promise.all(Array.from({length:6},worker));
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));let f=b.dataset.filter;document.querySelectorAll('.thumb-card').forEach(c=>c.classList.toggle('filtered-out',f!=='ALL'&&!c.dataset.categories.split(' ').includes(f)))});let win=document.querySelector('.thumb-window'),set=document.querySelector('.thumb-set'),drag=false,sx=0,ss=0,moved=false,pause=0,last=performance.now();win.onpointerdown=e=>{
- if(e.pointerType==='touch'){pause=performance.now()+250;return;}
+ if(e.pointerType==='touch'){pause=performance.now()+500;return;}
  if(e.pointerType==='mouse'&&e.button!==0)return;
- drag=true;sx=e.clientX;ss=win.scrollLeft;moved=false;
+ drag=true;sx=e.clientX;ss=win.scrollLeft;autoPosition=ss;moved=false;
  win.dataset.dragging='1';win.classList.add('is-dragging');
  win.setPointerCapture(e.pointerId);
 };
@@ -65,9 +65,31 @@ function endPointer(){
 }
 win.onpointerup=endPointer;
 win.onpointercancel=endPointer;
-win.addEventListener('touchend',()=>{pause=performance.now()+220},{passive:true});
+win.addEventListener('touchend',()=>{pause=performance.now()+450},{passive:true});
 win.onlostpointercapture=endPointer;
-function loop(n){let dt=Math.min((n-last)/1000,.05);last=n;if(!drag&&!(window.matchMedia('(hover: hover) and (pointer: fine)').matches&&win.matches(':hover'))&&n>pause)win.scrollLeft+=16*dt;let w=set.scrollWidth;if(w&&win.scrollLeft>=w)win.scrollLeft-=w;requestAnimationFrame(loop)}requestAnimationFrame(loop);win.addEventListener('click',e=>{let c=e.target.closest('.thumb-card');if(!c)return;if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return}let t=document.querySelector(c.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',c.getAttribute('href'))}},true);
+let autoPosition=win.scrollLeft;
+let lastNativePosition=win.scrollLeft;
+const fineHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+function loop(n){
+  const dt=Math.min(Math.max((n-last)/1000,0),.1);
+  last=n;
+  const actual=win.scrollLeft;
+  if(Math.abs(actual-lastNativePosition)>1){
+    autoPosition=actual;
+  }
+  if(!drag && !(fineHover.matches && win.matches(':hover')) && n>pause && !document.hidden){
+    // Keep sub-pixel movement in our own accumulator: iOS Safari may round scrollLeft.
+    autoPosition+=16*dt;
+    const width=set.scrollWidth;
+    if(width>0 && autoPosition>=width)autoPosition-=width;
+    win.scrollLeft=autoPosition;
+  }else{
+    autoPosition=win.scrollLeft;
+  }
+  lastNativePosition=win.scrollLeft;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);win.addEventListener('click',e=>{let c=e.target.closest('.thumb-card');if(!c)return;if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return}let t=document.querySelector(c.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',c.getAttribute('href'))}},true);
 let pp=document.getElementById('profile-panel');document.querySelector('.profile-open').onclick=()=>{pp.hidden=false;document.body.style.overflow='hidden'};document.querySelector('.profile-close').onclick=()=>{pp.hidden=true;document.body.style.overflow=''};
 let vp=document.getElementById('view-all-panel');document.querySelector('.view-all-open').onclick=()=>{vp.hidden=false;document.body.style.overflow='hidden'};document.querySelector('.view-all-close').onclick=()=>{vp.hidden=true;document.body.style.overflow=''};vp.onclick=e=>{let c=e.target.closest('.view-card');if(!c)return;let t=document.querySelector(c.getAttribute('href'));if(t){e.preventDefault();vp.hidden=true;document.body.style.overflow='';setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),20)}};
 })();
