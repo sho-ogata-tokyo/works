@@ -15,238 +15,645 @@ h2{margin:0;min-width:0;font-family:"Manrope","Noto Sans JP",sans-serif;font-siz
 .credits{margin-top:17px;display:grid;grid-template-columns:110px 1fr;gap:5px 20px;font-size:11px;line-height:1.6;letter-spacing:.015em}.label{color:#777;letter-spacing:.06em}.value{color:#111;font-family:"Manrope","Noto Sans JP",sans-serif;font-weight:300}.award-label{margin-top:4px;color:#111}.award-value{margin-top:4px;font-family:"Manrope",sans-serif;font-weight:500;letter-spacing:.04em}
 footer{max-width:var(--max);margin:0 auto;padding:0 var(--pad) 44px;font-size:11px;color:#777;display:flex;justify-content:space-between}
 @media(max-width:640px){header{display:block;padding-top:26px;padding-bottom:90px}.name{font-size:clamp(58px,17vw,82px);white-space:normal}.role{display:block;margin-top:22px;padding:0}.work{margin-bottom:100px}.work-head{align-items:baseline;gap:12px}h2{font-size:clamp(16px,4.3vw,24px);white-space:normal}.credits{grid-template-columns:88px 1fr}footer{padding-bottom:28px}}
-</style></head><body>
-<header><div class="name">SHO OGATA</div><div class="role">PRODUCER / GEEK PICTURES INC.</div></header>
-<main><section class="work">
-<div class="work-head"><h2 class='jp'>緑のたぬき推し越しそば2026 JUICE=JUICE</h2><div class="index">01</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1254183630?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+
+.thumb-index{margin:0 0 clamp(100px,11vw,160px);border-top:1px solid #111;border-bottom:1px solid #111;padding:12px 0 13px}
+.thumb-index-label{font-family:"Manrope",sans-serif;font-size:8px;letter-spacing:.14em;margin-bottom:9px}
+.thumb-window{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent)}
+.thumb-track{display:flex;width:max-content;animation:thumbTicker 250s linear infinite;will-change:transform}
+.thumb-set{display:flex;gap:10px;flex:none;padding-right:10px}
+.thumb-card{width:154px;flex:none;color:#111;text-decoration:none;min-width:0}
+.thumb-media{width:100%;aspect-ratio:16/9;background:#eee;position:relative;overflow:hidden}
+.thumb-media img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}
+.thumb-media img.loaded{opacity:1}
+.thumb-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Manrope",sans-serif;font-size:10px;color:#999;letter-spacing:.1em}
+.thumb-title{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding:18px 8px 7px;
+  background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));
+  color:#fff;font-family:"Manrope","Noto Sans JP",sans-serif;
+  font-size:7.5px;font-weight:300;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  pointer-events:none;
+}
+.thumb-title span{font-size:6.5px;color:rgba(255,255,255,.7);margin-right:5px}
+@keyframes thumbTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.thumb-index:hover .thumb-track{animation-play-state:paused}
+.back-index{display:inline-block;margin-top:14px;color:#777;text-decoration:none;font-family:"Manrope",sans-serif;font-size:9px;letter-spacing:.12em}
+.floating-top{position:fixed;right:22px;bottom:22px;z-index:30;width:52px;height:52px;border:1px solid #bbb;border-radius:50%;background:rgba(255,255,255,.94);color:#111;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Manrope",sans-serif;font-size:8px;letter-spacing:.08em;line-height:1.05}
+.floating-top span:first-child{font-size:14px;margin-bottom:2px}
+@media(hover:hover) and (pointer:fine){.thumb-card:hover{opacity:.62}.back-index:hover{color:#111}.floating-top:hover{border-color:#111}}
+@media(prefers-reduced-motion:reduce){.thumb-track{animation:none}.thumb-window{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.thumb-set[aria-hidden="true"]{display:none}}
+@media(max-width:640px){
+ .thumb-index{margin-bottom:85px;padding:10px 0 11px}
+ .thumb-index-label{margin-bottom:7px}
+ .thumb-window{overflow-x:auto;-webkit-overflow-scrolling:touch;mask-image:none;-webkit-mask-image:none}
+ .thumb-track{animation:thumbTicker 292s linear infinite}
+ .thumb-card{width:118px}
+ .thumb-set{gap:8px;padding-right:8px}
+ .thumb-title{font-size:7px;padding:15px 7px 6px}
+ .floating-top{right:14px;bottom:14px;width:46px;height:46px;font-size:7px}
+ .floating-top span:first-child{font-size:12px}
+}
+
+
+/* Enhanced portfolio navigation */
+.header-meta{display:flex;gap:22px;align-items:flex-end}.profile-open{border:0;background:none;padding:0;color:#777;font-family:"Manrope",sans-serif;font-size:9px;letter-spacing:.12em;cursor:pointer}
+.thumb-index{margin:0 0 clamp(100px,11vw,160px);border-top:1px solid #111;border-bottom:1px solid #111;padding:10px 0 12px}
+.index-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:20px}.thumb-index-label{font-family:"Manrope",sans-serif;font-size:8px;letter-spacing:.14em}
+.filters{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.filter{border:0;background:none;padding:2px 0;color:#999;font-family:"Manrope",sans-serif;font-size:7px;letter-spacing:.1em;cursor:pointer}.filter.active{color:#111;border-bottom:1px solid #111}
+.thumb-window{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent)}
+.thumb-track{display:flex;width:max-content;animation:thumbTicker 250s linear infinite;will-change:transform}.thumb-set{display:flex;gap:10px;flex:none;padding-right:10px}
+.thumb-card{width:154px;flex:none;color:#111;text-decoration:none;min-width:0}.thumb-card.filtered-out{display:none}.thumb-card.is-active .thumb-media{outline:2px solid #111;outline-offset:-2px}
+.thumb-media{width:100%;aspect-ratio:16/9;background:#eee;position:relative;overflow:hidden}.thumb-media img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}.thumb-media img.loaded{opacity:1}
+.thumb-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Manrope",sans-serif;font-size:10px;color:#999;letter-spacing:.1em}
+.thumb-title{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px 8px 7px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));color:#fff;font-family:"Manrope","Noto Sans JP",sans-serif;font-size:7.5px;font-weight:300;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.thumb-title span{font-size:6.5px;color:rgba(255,255,255,.7);margin-right:5px}
+@keyframes thumbTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.thumb-index:hover .thumb-track{animation-play-state:paused}.back-index{display:inline-block;margin-top:14px;color:#777;text-decoration:none;font-family:"Manrope",sans-serif;font-size:9px;letter-spacing:.12em}
+.floating-top{position:fixed;right:22px;bottom:22px;z-index:30;width:52px;height:52px;border:1px solid #bbb;border-radius:50%;background:rgba(255,255,255,.94);color:#111;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Manrope",sans-serif;font-size:8px;letter-spacing:.08em;line-height:1.05}.floating-top span:first-child{font-size:14px;margin-bottom:2px}
+.profile-panel{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.97);padding:clamp(30px,8vw,100px);overflow:auto}.profile-inner{max-width:900px;margin:0 auto;position:relative}.profile-close{position:absolute;right:0;top:-10px;border:0;background:none;font-size:30px;font-weight:300;cursor:pointer}.profile-kicker{font-family:"Manrope",sans-serif;font-size:9px;letter-spacing:.14em;margin-bottom:45px}.profile-name{font-family:"Noto Sans JP","Manrope",sans-serif;font-size:clamp(32px,6vw,72px);font-weight:300;letter-spacing:-.04em}.profile-name span{font-family:"Manrope",sans-serif;font-size:.35em;letter-spacing:.04em;margin-left:15px}.profile-copy{margin-top:45px;font-family:"Noto Sans JP","Manrope",sans-serif;font-size:13px;line-height:2}
+@media(hover:hover) and (pointer:fine){.thumb-card:hover{opacity:.65}.back-index:hover,.profile-open:hover{color:#111}.floating-top:hover{border-color:#111}}
+@media(prefers-reduced-motion:reduce){.thumb-track{animation:none}.thumb-window{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.thumb-set[aria-hidden="true"]{display:none}}
+@media(max-width:640px){.header-meta{margin-top:22px;justify-content:space-between}.role{margin:0!important}.thumb-index{margin-bottom:85px}.index-toolbar{align-items:flex-start;flex-direction:column;gap:8px}.filters{justify-content:flex-start;gap:10px}.thumb-window{overflow-x:auto;-webkit-overflow-scrolling:touch;mask-image:none;-webkit-mask-image:none}.thumb-track{animation:thumbTicker 292s linear infinite}.thumb-card{width:118px}.thumb-set{gap:8px;padding-right:8px}.thumb-title{font-size:7px;padding:15px 7px 6px}.floating-top{right:14px;bottom:14px;width:46px;height:46px;font-size:7px}.floating-top span:first-child{font-size:12px}}
+
+</style></head><body id="top">
+<header><div class="name">SHO OGATA</div><div class="header-meta"><div class="role">PRODUCER / GEEK PICTURES INC.</div><button class="profile-open" type="button">PROFILE</button></div></header>
+<main>
+<section class="thumb-index" id="work-index" aria-label="Work index"><div class="index-toolbar"><div class="thumb-index-label">WORK INDEX</div><div class="filters"><button class="filter active" type="button" data-filter="ALL">ALL</button><button class="filter" type="button" data-filter="COMMERCIAL">COMMERCIAL</button><button class="filter" type="button" data-filter="MUSIC">MUSIC VIDEO</button><button class="filter" type="button" data-filter="BEAUTY">BEAUTY</button><button class="filter" type="button" data-filter="ENTERTAINMENT">ENTERTAINMENT</button></div></div><div class="thumb-window"><div class="thumb-track"><div class="thumb-set"><a class="thumb-card" href="#work-1254183630-01" data-vimeo="1254183630" data-categories="ALL COMMERCIAL ENTERTAINMENT" data-override="assets/oshikoshi.jpg"><div class="thumb-media"><div class="thumb-fallback">01</div><img alt="緑のたぬき推し越しそば2026" loading="lazy"><div class="thumb-title"><span>01</span>緑のたぬき推し越しそば2026</div></div></a><a class="thumb-card" href="#work-1248250892-02" data-vimeo="1248250892" data-categories="ALL COMMERCIAL BEAUTY" data-override="assets/mash.jpg"><div class="thumb-media"><div class="thumb-fallback">02</div><img alt="MASH Illumination Black Friday Sale" loading="lazy"><div class="thumb-title"><span>02</span>MASH Illumination Black Friday Sale</div></div></a><a class="thumb-card" href="#work-1254234199-03" data-vimeo="1254234199" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">03</div><img alt="年越しは緑のたぬき" loading="lazy"><div class="thumb-title"><span>03</span>年越しは緑のたぬき</div></div></a><a class="thumb-card" href="#work-1232263599-04" data-vimeo="1232263599" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">04</div><img alt="agoda アゴダでゴーゴーだ！ 特撮" loading="lazy"><div class="thumb-title"><span>04</span>agoda アゴダでゴーゴーだ！ 特撮</div></div></a><a class="thumb-card" href="#work-1232265910-05" data-vimeo="1232265910" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">05</div><img alt="赤いきつね緑のたぬき おいしいワケ" loading="lazy"><div class="thumb-title"><span>05</span>赤いきつね緑のたぬき おいしいワケ</div></div></a><a class="thumb-card" href="#work-1231216235-06" data-vimeo="1231216235" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">06</div><img alt="BIO HEAL BOH" loading="lazy"><div class="thumb-title"><span>06</span>BIO HEAL BOH</div></div></a><a class="thumb-card" href="#work-1232263612-07" data-vimeo="1232263612" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">07</div><img alt="agoda アゴダでゴーゴーだ！ カッパ" loading="lazy"><div class="thumb-title"><span>07</span>agoda アゴダでゴーゴーだ！ カッパ</div></div></a><a class="thumb-card" href="#work-1219437695-08" data-vimeo="1219437695" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">08</div><img alt="TSUBAKI 艶生きる髪は、私のちから。" loading="lazy"><div class="thumb-title"><span>08</span>TSUBAKI 艶生きる髪は、私のちから。</div></div></a><a class="thumb-card" href="#work-1179127375-09" data-vimeo="1179127375" data-categories="ALL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">09</div><img alt="AKB48 名残り桜 MV" loading="lazy"><div class="thumb-title"><span>09</span>AKB48 名残り桜 MV</div></div></a><a class="thumb-card" href="#work-1231222850-10" data-vimeo="1231222850" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">10</div><img alt="東急エンタメイト" loading="lazy"><div class="thumb-title"><span>10</span>東急エンタメイト</div></div></a><a class="thumb-card" href="#work-1231219688-11" data-vimeo="1231219688" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">11</div><img alt="Uber eats World Cup" loading="lazy"><div class="thumb-title"><span>11</span>Uber eats World Cup</div></div></a><a class="thumb-card" href="#work-1179126373-12" data-vimeo="1179126373" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">12</div><img alt="マイクポップコーン ひとりじめ" loading="lazy"><div class="thumb-title"><span>12</span>マイクポップコーン ひとりじめ</div></div></a><a class="thumb-card" href="#work-1049234067-13" data-vimeo="1049234067" data-categories="ALL MUSIC ENTERTAINMENT" data-override="assets/plazma.png"><div class="thumb-media"><div class="thumb-fallback">13</div><img alt="Kenshi Yonezu - Plazma" loading="lazy"><div class="thumb-title"><span>13</span>Kenshi Yonezu - Plazma</div></div></a><a class="thumb-card" href="#work-1179130002-14" data-vimeo="1179130002" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">14</div><img alt="赤いきつね緑のたぬき 年末のつどい" loading="lazy"><div class="thumb-title"><span>14</span>赤いきつね緑のたぬき 年末のつどい</div></div></a><a class="thumb-card" href="#work-1122731707-15" data-vimeo="1122731707" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">15</div><img alt="赤いきつね緑のたぬき かぐや姫と月見そば" loading="lazy"><div class="thumb-title"><span>15</span>赤いきつね緑のたぬき かぐや姫と月見そば</div></div></a><a class="thumb-card" href="#work-1066575670-16" data-vimeo="1066575670" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">16</div><img alt="ANESSA とけあうハーモニー" loading="lazy"><div class="thumb-title"><span>16</span>ANESSA とけあうハーモニー</div></div></a><a class="thumb-card" href="#work-1066575751-17" data-vimeo="1066575751" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">17</div><img alt="ANESSA これが、パーフェクトUV" loading="lazy"><div class="thumb-title"><span>17</span>ANESSA これが、パーフェクトUV</div></div></a><a class="thumb-card" href="#work-1066575690-18" data-vimeo="1066575690" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">18</div><img alt="ANESSAブランディングムービー 輝いている人は、楽しんでいる人だ" loading="lazy"><div class="thumb-title"><span>18</span>ANESSAブランディングムービー 輝いている人は、楽しんでいる人だ</div></div></a><a class="thumb-card" href="#work-1179128547-19" data-vimeo="1179128547" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">19</div><img alt="ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special" loading="lazy"><div class="thumb-title"><span>19</span>ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special</div></div></a><a class="thumb-card" href="#work-1179127007-20" data-vimeo="1179127007" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">20</div><img alt="素材と環境でワクワクする未来を" loading="lazy"><div class="thumb-title"><span>20</span>素材と環境でワクワクする未来を</div></div></a><a class="thumb-card" href="#work-1015550530-21" data-vimeo="1015550530" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">21</div><img alt="ここからはじまった篇 " loading="lazy"><div class="thumb-title"><span>21</span>ここからはじまった篇 </div></div></a><a class="thumb-card" href="#work-919411821-22" data-vimeo="919411821" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">22</div><img alt="ANESSA DaySerum 太陽を味方につける" loading="lazy"><div class="thumb-title"><span>22</span>ANESSA DaySerum 太陽を味方につける</div></div></a><a class="thumb-card" href="#work-919414080-23" data-vimeo="919414080" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">23</div><img alt="ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない" loading="lazy"><div class="thumb-title"><span>23</span>ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない</div></div></a><a class="thumb-card" href="#work-1035104280-24" data-vimeo="1035104280" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">24</div><img alt="赤いきつね緑のたぬき 年越しの問いかけ篇" loading="lazy"><div class="thumb-title"><span>24</span>赤いきつね緑のたぬき 年越しの問いかけ篇</div></div></a><a class="thumb-card" href="#work-1048481673-25" data-vimeo="1048481673" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">25</div><img alt="赤いきつね緑のたぬき 真冬のかまくら篇" loading="lazy"><div class="thumb-title"><span>25</span>赤いきつね緑のたぬき 真冬のかまくら篇</div></div></a><a class="thumb-card" href="#work-1015551917-26" data-vimeo="1015551917" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">26</div><img alt="赤いきつね緑のたぬき 秋のキャンプ篇" loading="lazy"><div class="thumb-title"><span>26</span>赤いきつね緑のたぬき 秋のキャンプ篇</div></div></a><a class="thumb-card" href="#work-809712232-27" data-vimeo="809712232" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">27</div><img alt="不二家 さ、前をミルキー！" loading="lazy"><div class="thumb-title"><span>27</span>不二家 さ、前をミルキー！</div></div></a><a class="thumb-card" href="#work-1015551368-28" data-vimeo="1015551368" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">28</div><img alt="不二家 ミルキー プロダクト" loading="lazy"><div class="thumb-title"><span>28</span>不二家 ミルキー プロダクト</div></div></a><a class="thumb-card" href="#work-1015548814-29" data-vimeo="1015548814" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">29</div><img alt="不二家 ミルキー ブランド" loading="lazy"><div class="thumb-title"><span>29</span>不二家 ミルキー ブランド</div></div></a><a class="thumb-card" href="#work-952287194-30" data-vimeo="952287194" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">30</div><img alt="夢役者たち、失業する。" loading="lazy"><div class="thumb-title"><span>30</span>夢役者たち、失業する。</div></div></a><a class="thumb-card" href="#work-876163008-31" data-vimeo="876163008" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">31</div><img alt="nishikawa DOWN 睡眠を愛すること" loading="lazy"><div class="thumb-title"><span>31</span>nishikawa DOWN 睡眠を愛すること</div></div></a><a class="thumb-card" href="#work-1035103744-32" data-vimeo="1035103744" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">32</div><img alt="nishikawa DOWN 羽毛はもっとよく眠れる篇" loading="lazy"><div class="thumb-title"><span>32</span>nishikawa DOWN 羽毛はもっとよく眠れる篇</div></div></a><a class="thumb-card" href="#work-838191521-33" data-vimeo="838191521" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">33</div><img alt="営業は、データ世代へ。" loading="lazy"><div class="thumb-title"><span>33</span>営業は、データ世代へ。</div></div></a><a class="thumb-card" href="#work-733887863-34" data-vimeo="733887863" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">34</div><img alt="チキンラーメンアクマのキムラー" loading="lazy"><div class="thumb-title"><span>34</span>チキンラーメンアクマのキムラー</div></div></a><a class="thumb-card" href="#work-733888002-35" data-vimeo="733888002" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">35</div><img alt="オーサムシティクラブ クリーミージェラート" loading="lazy"><div class="thumb-title"><span>35</span>オーサムシティクラブ クリーミージェラート</div></div></a><a class="thumb-card" href="#work-733888064-36" data-vimeo="733888064" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">36</div><img alt="ハーゲンダッツ ネオアレンジ with EXIT" loading="lazy"><div class="thumb-title"><span>36</span>ハーゲンダッツ ネオアレンジ with EXIT</div></div></a><a class="thumb-card" href="#work-733888130-37" data-vimeo="733888130" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">37</div><img alt="バニラ&amp;クランチショコラ" loading="lazy"><div class="thumb-title"><span>37</span>バニラ&amp;クランチショコラ</div></div></a><a class="thumb-card" href="#work-790806672-38" data-vimeo="790806672" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">38</div><img alt="スプリングバレー シルクエール 幕開け" loading="lazy"><div class="thumb-title"><span>38</span>スプリングバレー シルクエール 幕開け</div></div></a><a class="thumb-card" href="#work-733887168-39" data-vimeo="733887168" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">39</div><img alt="スプリングバレー 受賞篇" loading="lazy"><div class="thumb-title"><span>39</span>スプリングバレー 受賞篇</div></div></a><a class="thumb-card" href="#work-733887267-40" data-vimeo="733887267" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">40</div><img alt="LUX 私をすすめるのは、私。" loading="lazy"><div class="thumb-title"><span>40</span>LUX 私をすすめるのは、私。</div></div></a><a class="thumb-card" href="#work-733887296-41" data-vimeo="733887296" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">41</div><img alt="5G 登場" loading="lazy"><div class="thumb-title"><span>41</span>5G 登場</div></div></a><a class="thumb-card" href="#work-733887432-42" data-vimeo="733887432" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">42</div><img alt="異能" loading="lazy"><div class="thumb-title"><span>42</span>異能</div></div></a><a class="thumb-card" href="#work-733887459-43" data-vimeo="733887459" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">43</div><img alt="大縄跳び" loading="lazy"><div class="thumb-title"><span>43</span>大縄跳び</div></div></a><a class="thumb-card" href="#work-733887368-44" data-vimeo="733887368" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">44</div><img alt="iPhone" loading="lazy"><div class="thumb-title"><span>44</span>iPhone</div></div></a><a class="thumb-card" href="#work-733887637-45" data-vimeo="733887637" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">45</div><img alt="スカルプD ミノキ兄弟 出会い" loading="lazy"><div class="thumb-title"><span>45</span>スカルプD ミノキ兄弟 出会い</div></div></a><a class="thumb-card" href="#work-733887674-46" data-vimeo="733887674" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">46</div><img alt="スカルプD ミノキ兄弟 商店街A" loading="lazy"><div class="thumb-title"><span>46</span>スカルプD ミノキ兄弟 商店街A</div></div></a><a class="thumb-card" href="#work-733887722-47" data-vimeo="733887722" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">47</div><img alt="スカルプD ミノキ兄弟 商店街B" loading="lazy"><div class="thumb-title"><span>47</span>スカルプD ミノキ兄弟 商店街B</div></div></a><a class="thumb-card" href="#work-733887770-48" data-vimeo="733887770" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">48</div><img alt="スカルプD 店頭篇" loading="lazy"><div class="thumb-title"><span>48</span>スカルプD 店頭篇</div></div></a><a class="thumb-card" href="#work-733887819-49" data-vimeo="733887819" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">49</div><img alt="スカルプD 風呂篇" loading="lazy"><div class="thumb-title"><span>49</span>スカルプD 風呂篇</div></div></a><a class="thumb-card" href="#work-733887524-50" data-vimeo="733887524" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">50</div><img alt="スカルプD ティザー" loading="lazy"><div class="thumb-title"><span>50</span>スカルプD ティザー</div></div></a><a class="thumb-card" href="#work-790807267-51" data-vimeo="790807267" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">51</div><img alt="BOSS 30th × TBS" loading="lazy"><div class="thumb-title"><span>51</span>BOSS 30th × TBS</div></div></a><a class="thumb-card" href="#work-790807319-52" data-vimeo="790807319" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">52</div><img alt="BOSS 30th また朝がくる" loading="lazy"><div class="thumb-title"><span>52</span>BOSS 30th また朝がくる</div></div></a><a class="thumb-card" href="#work-1018550703-53" data-vimeo="1018550703" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">53</div><img alt="NEWS DIG 大雨警報" loading="lazy"><div class="thumb-title"><span>53</span>NEWS DIG 大雨警報</div></div></a><a class="thumb-card" href="#work-1018550657-54" data-vimeo="1018550657" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">54</div><img alt="NEWS DIG 地震速報篇" loading="lazy"><div class="thumb-title"><span>54</span>NEWS DIG 地震速報篇</div></div></a><a class="thumb-card" href="#work-1254762203-55" data-vimeo="1254762203" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">55</div><img alt="NEWS DIG 平和について" loading="lazy"><div class="thumb-title"><span>55</span>NEWS DIG 平和について</div></div></a><a class="thumb-card" href="#work-733888335-56" data-vimeo="733888335" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">56</div><img alt="ファミマのあの曲で会話" loading="lazy"><div class="thumb-title"><span>56</span>ファミマのあの曲で会話</div></div></a><a class="thumb-card" href="#work-733888153-57" data-vimeo="733888153" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">57</div><img alt="お母さんの秘密" loading="lazy"><div class="thumb-title"><span>57</span>お母さんの秘密</div></div></a><a class="thumb-card" href="#work-733888213-58" data-vimeo="733888213" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">58</div><img alt="チキンベル奏者の崩壊" loading="lazy"><div class="thumb-title"><span>58</span>チキンベル奏者の崩壊</div></div></a><a class="thumb-card" href="#work-733888180-59" data-vimeo="733888180" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">59</div><img alt="パパの崩壊" loading="lazy"><div class="thumb-title"><span>59</span>パパの崩壊</div></div></a><a class="thumb-card" href="#work-1122731204-60" data-vimeo="1122731204" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">60</div><img alt="アソビつくせよ大人たち" loading="lazy"><div class="thumb-title"><span>60</span>アソビつくせよ大人たち</div></div></a><a class="thumb-card" href="#work-1045569950-61" data-vimeo="1045569950" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">61</div><img alt="サンケイビル LEFOND" loading="lazy"><div class="thumb-title"><span>61</span>サンケイビル LEFOND</div></div></a><a class="thumb-card" href="#work-876162744-62" data-vimeo="876162744" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">62</div><img alt="fujiya ハートチョコレート" loading="lazy"><div class="thumb-title"><span>62</span>fujiya ハートチョコレート</div></div></a><a class="thumb-card" href="#work-1179130110-63" data-vimeo="1179130110" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">63</div><img alt="サンケイビル ブランドCM" loading="lazy"><div class="thumb-title"><span>63</span>サンケイビル ブランドCM</div></div></a><a class="thumb-card" href="#work-838187930-64" data-vimeo="838187930" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">64</div><img alt="KDDIトビラ スマート漁業" loading="lazy"><div class="thumb-title"><span>64</span>KDDIトビラ スマート漁業</div></div></a><a class="thumb-card" href="#work-790805477-65" data-vimeo="790805477" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">65</div><img alt="KDDIトビラ 宇宙 -この地球上からつながらない場所をなくす。-" loading="lazy"><div class="thumb-title"><span>65</span>KDDIトビラ 宇宙 -この地球上からつながらない場所をなくす。-</div></div></a><a class="thumb-card" href="#work-838188226-66" data-vimeo="838188226" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">66</div><img alt="のどごし生 全身爽快カウントダウン" loading="lazy"><div class="thumb-title"><span>66</span>のどごし生 全身爽快カウントダウン</div></div></a><a class="thumb-card" href="#work-733887894-67" data-vimeo="733887894" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">67</div><img alt="のどごし生 今日もふつうでサイコーの唄" loading="lazy"><div class="thumb-title"><span>67</span>のどごし生 今日もふつうでサイコーの唄</div></div></a><a class="thumb-card" href="#work-733887894-68" data-vimeo="733887894" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">68</div><img alt="のどごし生 新しいをみんなに" loading="lazy"><div class="thumb-title"><span>68</span>のどごし生 新しいをみんなに</div></div></a><a class="thumb-card" href="#work-838188254-69" data-vimeo="838188254" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">69</div><img alt="ビットコインがもらえる!" loading="lazy"><div class="thumb-title"><span>69</span>ビットコインがもらえる!</div></div></a><a class="thumb-card" href="#work-838188287-70" data-vimeo="838188287" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">70</div><img alt="メルカリでビットコイン" loading="lazy"><div class="thumb-title"><span>70</span>メルカリでビットコイン</div></div></a><a class="thumb-card" href="#work-838188320-71" data-vimeo="838188320" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">71</div><img alt="メルカリ 激似の兄" loading="lazy"><div class="thumb-title"><span>71</span>メルカリ 激似の兄</div></div></a><a class="thumb-card" href="#work-733888244-72" data-vimeo="733888244" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">72</div><img alt="マックシェイクカルピス WANIMA" loading="lazy"><div class="thumb-title"><span>72</span>マックシェイクカルピス WANIMA</div></div></a><a class="thumb-card" href="#work-733888308-73" data-vimeo="733888308" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">73</div><img alt="マックシェイクメロン" loading="lazy"><div class="thumb-title"><span>73</span>マックシェイクメロン</div></div></a><a class="thumb-card" href="#work-733888410-74" data-vimeo="733888410" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">74</div><img alt="MEIKO式コーチングはじまる" loading="lazy"><div class="thumb-title"><span>74</span>MEIKO式コーチングはじまる</div></div></a><a class="thumb-card" href="#work-733888444-75" data-vimeo="733888444" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">75</div><img alt="CROSSOVER BEATS by tofubeats" loading="lazy"><div class="thumb-title"><span>75</span>CROSSOVER BEATS by tofubeats</div></div></a><a class="thumb-card" href="#work-733891352-76" data-vimeo="733891352" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">76</div><img alt="Laundrin’ ピアノ" loading="lazy"><div class="thumb-title"><span>76</span>Laundrin’ ピアノ</div></div></a><a class="thumb-card" href="#work-733891382-77" data-vimeo="733891382" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">77</div><img alt="Laundrin’ 豪邸" loading="lazy"><div class="thumb-title"><span>77</span>Laundrin’ 豪邸</div></div></a><a class="thumb-card" href="#work-733887003-78" data-vimeo="733887003" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">78</div><img alt="Diane teaser" loading="lazy"><div class="thumb-title"><span>78</span>Diane teaser</div></div></a><a class="thumb-card" href="#work-733887063-79" data-vimeo="733887063" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">79</div><img alt="Diane 出会い" loading="lazy"><div class="thumb-title"><span>79</span>Diane 出会い</div></div></a><a class="thumb-card" href="#work-733887032-80" data-vimeo="733887032" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">80</div><img alt="Diane なんでだ？" loading="lazy"><div class="thumb-title"><span>80</span>Diane なんでだ？</div></div></a><a class="thumb-card" href="#work-733887130-81" data-vimeo="733887130" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">81</div><img alt="恋人" loading="lazy"><div class="thumb-title"><span>81</span>恋人</div></div></a><a class="thumb-card" href="#work-733887092-82" data-vimeo="733887092" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">82</div><img alt="母娘" loading="lazy"><div class="thumb-title"><span>82</span>母娘</div></div></a><a class="thumb-card" href="#work-733887092-83" data-vimeo="733887092" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">83</div><img alt="softbank for BIZ" loading="lazy"><div class="thumb-title"><span>83</span>softbank for BIZ</div></div></a><a class="thumb-card" href="#work-733887395-84" data-vimeo="733887395" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">84</div><img alt="ほぼ連続6秒ドラマ" loading="lazy"><div class="thumb-title"><span>84</span>ほぼ連続6秒ドラマ</div></div></a><a class="thumb-card" href="#work-733887493-85" data-vimeo="733887493" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">85</div><img alt="にゅ〜みん" loading="lazy"><div class="thumb-title"><span>85</span>にゅ〜みん</div></div></a><a class="thumb-card" href="#work-1254761363-86" data-vimeo="1254761363" data-categories="ALL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">86</div><img alt="GENERATIONS from EXILE TRIBE / ONE_IN_A_MILLION MV" loading="lazy"><div class="thumb-title"><span>86</span>GENERATIONS from EXILE TRIBE / ONE_IN_A_MILLION MV</div></div></a></div><div class="thumb-set" aria-hidden="true"><a class="thumb-card" href="#work-1254183630-01" data-vimeo="1254183630" data-categories="ALL COMMERCIAL ENTERTAINMENT" data-override="assets/oshikoshi.jpg"><div class="thumb-media"><div class="thumb-fallback">01</div><img alt="緑のたぬき推し越しそば2026" loading="lazy"><div class="thumb-title"><span>01</span>緑のたぬき推し越しそば2026</div></div></a><a class="thumb-card" href="#work-1248250892-02" data-vimeo="1248250892" data-categories="ALL COMMERCIAL BEAUTY" data-override="assets/mash.jpg"><div class="thumb-media"><div class="thumb-fallback">02</div><img alt="MASH Illumination Black Friday Sale" loading="lazy"><div class="thumb-title"><span>02</span>MASH Illumination Black Friday Sale</div></div></a><a class="thumb-card" href="#work-1254234199-03" data-vimeo="1254234199" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">03</div><img alt="年越しは緑のたぬき" loading="lazy"><div class="thumb-title"><span>03</span>年越しは緑のたぬき</div></div></a><a class="thumb-card" href="#work-1232263599-04" data-vimeo="1232263599" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">04</div><img alt="agoda アゴダでゴーゴーだ！ 特撮" loading="lazy"><div class="thumb-title"><span>04</span>agoda アゴダでゴーゴーだ！ 特撮</div></div></a><a class="thumb-card" href="#work-1232265910-05" data-vimeo="1232265910" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">05</div><img alt="赤いきつね緑のたぬき おいしいワケ" loading="lazy"><div class="thumb-title"><span>05</span>赤いきつね緑のたぬき おいしいワケ</div></div></a><a class="thumb-card" href="#work-1231216235-06" data-vimeo="1231216235" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">06</div><img alt="BIO HEAL BOH" loading="lazy"><div class="thumb-title"><span>06</span>BIO HEAL BOH</div></div></a><a class="thumb-card" href="#work-1232263612-07" data-vimeo="1232263612" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">07</div><img alt="agoda アゴダでゴーゴーだ！ カッパ" loading="lazy"><div class="thumb-title"><span>07</span>agoda アゴダでゴーゴーだ！ カッパ</div></div></a><a class="thumb-card" href="#work-1219437695-08" data-vimeo="1219437695" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">08</div><img alt="TSUBAKI 艶生きる髪は、私のちから。" loading="lazy"><div class="thumb-title"><span>08</span>TSUBAKI 艶生きる髪は、私のちから。</div></div></a><a class="thumb-card" href="#work-1179127375-09" data-vimeo="1179127375" data-categories="ALL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">09</div><img alt="AKB48 名残り桜 MV" loading="lazy"><div class="thumb-title"><span>09</span>AKB48 名残り桜 MV</div></div></a><a class="thumb-card" href="#work-1231222850-10" data-vimeo="1231222850" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">10</div><img alt="東急エンタメイト" loading="lazy"><div class="thumb-title"><span>10</span>東急エンタメイト</div></div></a><a class="thumb-card" href="#work-1231219688-11" data-vimeo="1231219688" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">11</div><img alt="Uber eats World Cup" loading="lazy"><div class="thumb-title"><span>11</span>Uber eats World Cup</div></div></a><a class="thumb-card" href="#work-1179126373-12" data-vimeo="1179126373" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">12</div><img alt="マイクポップコーン ひとりじめ" loading="lazy"><div class="thumb-title"><span>12</span>マイクポップコーン ひとりじめ</div></div></a><a class="thumb-card" href="#work-1049234067-13" data-vimeo="1049234067" data-categories="ALL MUSIC ENTERTAINMENT" data-override="assets/plazma.png"><div class="thumb-media"><div class="thumb-fallback">13</div><img alt="Kenshi Yonezu - Plazma" loading="lazy"><div class="thumb-title"><span>13</span>Kenshi Yonezu - Plazma</div></div></a><a class="thumb-card" href="#work-1179130002-14" data-vimeo="1179130002" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">14</div><img alt="赤いきつね緑のたぬき 年末のつどい" loading="lazy"><div class="thumb-title"><span>14</span>赤いきつね緑のたぬき 年末のつどい</div></div></a><a class="thumb-card" href="#work-1122731707-15" data-vimeo="1122731707" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">15</div><img alt="赤いきつね緑のたぬき かぐや姫と月見そば" loading="lazy"><div class="thumb-title"><span>15</span>赤いきつね緑のたぬき かぐや姫と月見そば</div></div></a><a class="thumb-card" href="#work-1066575670-16" data-vimeo="1066575670" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">16</div><img alt="ANESSA とけあうハーモニー" loading="lazy"><div class="thumb-title"><span>16</span>ANESSA とけあうハーモニー</div></div></a><a class="thumb-card" href="#work-1066575751-17" data-vimeo="1066575751" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">17</div><img alt="ANESSA これが、パーフェクトUV" loading="lazy"><div class="thumb-title"><span>17</span>ANESSA これが、パーフェクトUV</div></div></a><a class="thumb-card" href="#work-1066575690-18" data-vimeo="1066575690" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">18</div><img alt="ANESSAブランディングムービー 輝いている人は、楽しんでいる人だ" loading="lazy"><div class="thumb-title"><span>18</span>ANESSAブランディングムービー 輝いている人は、楽しんでいる人だ</div></div></a><a class="thumb-card" href="#work-1179128547-19" data-vimeo="1179128547" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">19</div><img alt="ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special" loading="lazy"><div class="thumb-title"><span>19</span>ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special</div></div></a><a class="thumb-card" href="#work-1179127007-20" data-vimeo="1179127007" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">20</div><img alt="素材と環境でワクワクする未来を" loading="lazy"><div class="thumb-title"><span>20</span>素材と環境でワクワクする未来を</div></div></a><a class="thumb-card" href="#work-1015550530-21" data-vimeo="1015550530" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">21</div><img alt="ここからはじまった篇 " loading="lazy"><div class="thumb-title"><span>21</span>ここからはじまった篇 </div></div></a><a class="thumb-card" href="#work-919411821-22" data-vimeo="919411821" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">22</div><img alt="ANESSA DaySerum 太陽を味方につける" loading="lazy"><div class="thumb-title"><span>22</span>ANESSA DaySerum 太陽を味方につける</div></div></a><a class="thumb-card" href="#work-919414080-23" data-vimeo="919414080" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">23</div><img alt="ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない" loading="lazy"><div class="thumb-title"><span>23</span>ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない</div></div></a><a class="thumb-card" href="#work-1035104280-24" data-vimeo="1035104280" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">24</div><img alt="赤いきつね緑のたぬき 年越しの問いかけ篇" loading="lazy"><div class="thumb-title"><span>24</span>赤いきつね緑のたぬき 年越しの問いかけ篇</div></div></a><a class="thumb-card" href="#work-1048481673-25" data-vimeo="1048481673" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">25</div><img alt="赤いきつね緑のたぬき 真冬のかまくら篇" loading="lazy"><div class="thumb-title"><span>25</span>赤いきつね緑のたぬき 真冬のかまくら篇</div></div></a><a class="thumb-card" href="#work-1015551917-26" data-vimeo="1015551917" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">26</div><img alt="赤いきつね緑のたぬき 秋のキャンプ篇" loading="lazy"><div class="thumb-title"><span>26</span>赤いきつね緑のたぬき 秋のキャンプ篇</div></div></a><a class="thumb-card" href="#work-809712232-27" data-vimeo="809712232" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">27</div><img alt="不二家 さ、前をミルキー！" loading="lazy"><div class="thumb-title"><span>27</span>不二家 さ、前をミルキー！</div></div></a><a class="thumb-card" href="#work-1015551368-28" data-vimeo="1015551368" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">28</div><img alt="不二家 ミルキー プロダクト" loading="lazy"><div class="thumb-title"><span>28</span>不二家 ミルキー プロダクト</div></div></a><a class="thumb-card" href="#work-1015548814-29" data-vimeo="1015548814" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">29</div><img alt="不二家 ミルキー ブランド" loading="lazy"><div class="thumb-title"><span>29</span>不二家 ミルキー ブランド</div></div></a><a class="thumb-card" href="#work-952287194-30" data-vimeo="952287194" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">30</div><img alt="夢役者たち、失業する。" loading="lazy"><div class="thumb-title"><span>30</span>夢役者たち、失業する。</div></div></a><a class="thumb-card" href="#work-876163008-31" data-vimeo="876163008" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">31</div><img alt="nishikawa DOWN 睡眠を愛すること" loading="lazy"><div class="thumb-title"><span>31</span>nishikawa DOWN 睡眠を愛すること</div></div></a><a class="thumb-card" href="#work-1035103744-32" data-vimeo="1035103744" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">32</div><img alt="nishikawa DOWN 羽毛はもっとよく眠れる篇" loading="lazy"><div class="thumb-title"><span>32</span>nishikawa DOWN 羽毛はもっとよく眠れる篇</div></div></a><a class="thumb-card" href="#work-838191521-33" data-vimeo="838191521" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">33</div><img alt="営業は、データ世代へ。" loading="lazy"><div class="thumb-title"><span>33</span>営業は、データ世代へ。</div></div></a><a class="thumb-card" href="#work-733887863-34" data-vimeo="733887863" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">34</div><img alt="チキンラーメンアクマのキムラー" loading="lazy"><div class="thumb-title"><span>34</span>チキンラーメンアクマのキムラー</div></div></a><a class="thumb-card" href="#work-733888002-35" data-vimeo="733888002" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">35</div><img alt="オーサムシティクラブ クリーミージェラート" loading="lazy"><div class="thumb-title"><span>35</span>オーサムシティクラブ クリーミージェラート</div></div></a><a class="thumb-card" href="#work-733888064-36" data-vimeo="733888064" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">36</div><img alt="ハーゲンダッツ ネオアレンジ with EXIT" loading="lazy"><div class="thumb-title"><span>36</span>ハーゲンダッツ ネオアレンジ with EXIT</div></div></a><a class="thumb-card" href="#work-733888130-37" data-vimeo="733888130" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">37</div><img alt="バニラ&amp;クランチショコラ" loading="lazy"><div class="thumb-title"><span>37</span>バニラ&amp;クランチショコラ</div></div></a><a class="thumb-card" href="#work-790806672-38" data-vimeo="790806672" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">38</div><img alt="スプリングバレー シルクエール 幕開け" loading="lazy"><div class="thumb-title"><span>38</span>スプリングバレー シルクエール 幕開け</div></div></a><a class="thumb-card" href="#work-733887168-39" data-vimeo="733887168" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">39</div><img alt="スプリングバレー 受賞篇" loading="lazy"><div class="thumb-title"><span>39</span>スプリングバレー 受賞篇</div></div></a><a class="thumb-card" href="#work-733887267-40" data-vimeo="733887267" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">40</div><img alt="LUX 私をすすめるのは、私。" loading="lazy"><div class="thumb-title"><span>40</span>LUX 私をすすめるのは、私。</div></div></a><a class="thumb-card" href="#work-733887296-41" data-vimeo="733887296" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">41</div><img alt="5G 登場" loading="lazy"><div class="thumb-title"><span>41</span>5G 登場</div></div></a><a class="thumb-card" href="#work-733887432-42" data-vimeo="733887432" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">42</div><img alt="異能" loading="lazy"><div class="thumb-title"><span>42</span>異能</div></div></a><a class="thumb-card" href="#work-733887459-43" data-vimeo="733887459" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">43</div><img alt="大縄跳び" loading="lazy"><div class="thumb-title"><span>43</span>大縄跳び</div></div></a><a class="thumb-card" href="#work-733887368-44" data-vimeo="733887368" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">44</div><img alt="iPhone" loading="lazy"><div class="thumb-title"><span>44</span>iPhone</div></div></a><a class="thumb-card" href="#work-733887637-45" data-vimeo="733887637" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">45</div><img alt="スカルプD ミノキ兄弟 出会い" loading="lazy"><div class="thumb-title"><span>45</span>スカルプD ミノキ兄弟 出会い</div></div></a><a class="thumb-card" href="#work-733887674-46" data-vimeo="733887674" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">46</div><img alt="スカルプD ミノキ兄弟 商店街A" loading="lazy"><div class="thumb-title"><span>46</span>スカルプD ミノキ兄弟 商店街A</div></div></a><a class="thumb-card" href="#work-733887722-47" data-vimeo="733887722" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">47</div><img alt="スカルプD ミノキ兄弟 商店街B" loading="lazy"><div class="thumb-title"><span>47</span>スカルプD ミノキ兄弟 商店街B</div></div></a><a class="thumb-card" href="#work-733887770-48" data-vimeo="733887770" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">48</div><img alt="スカルプD 店頭篇" loading="lazy"><div class="thumb-title"><span>48</span>スカルプD 店頭篇</div></div></a><a class="thumb-card" href="#work-733887819-49" data-vimeo="733887819" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">49</div><img alt="スカルプD 風呂篇" loading="lazy"><div class="thumb-title"><span>49</span>スカルプD 風呂篇</div></div></a><a class="thumb-card" href="#work-733887524-50" data-vimeo="733887524" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">50</div><img alt="スカルプD ティザー" loading="lazy"><div class="thumb-title"><span>50</span>スカルプD ティザー</div></div></a><a class="thumb-card" href="#work-790807267-51" data-vimeo="790807267" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">51</div><img alt="BOSS 30th × TBS" loading="lazy"><div class="thumb-title"><span>51</span>BOSS 30th × TBS</div></div></a><a class="thumb-card" href="#work-790807319-52" data-vimeo="790807319" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">52</div><img alt="BOSS 30th また朝がくる" loading="lazy"><div class="thumb-title"><span>52</span>BOSS 30th また朝がくる</div></div></a><a class="thumb-card" href="#work-1018550703-53" data-vimeo="1018550703" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">53</div><img alt="NEWS DIG 大雨警報" loading="lazy"><div class="thumb-title"><span>53</span>NEWS DIG 大雨警報</div></div></a><a class="thumb-card" href="#work-1018550657-54" data-vimeo="1018550657" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">54</div><img alt="NEWS DIG 地震速報篇" loading="lazy"><div class="thumb-title"><span>54</span>NEWS DIG 地震速報篇</div></div></a><a class="thumb-card" href="#work-1254762203-55" data-vimeo="1254762203" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">55</div><img alt="NEWS DIG 平和について" loading="lazy"><div class="thumb-title"><span>55</span>NEWS DIG 平和について</div></div></a><a class="thumb-card" href="#work-733888335-56" data-vimeo="733888335" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">56</div><img alt="ファミマのあの曲で会話" loading="lazy"><div class="thumb-title"><span>56</span>ファミマのあの曲で会話</div></div></a><a class="thumb-card" href="#work-733888153-57" data-vimeo="733888153" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">57</div><img alt="お母さんの秘密" loading="lazy"><div class="thumb-title"><span>57</span>お母さんの秘密</div></div></a><a class="thumb-card" href="#work-733888213-58" data-vimeo="733888213" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">58</div><img alt="チキンベル奏者の崩壊" loading="lazy"><div class="thumb-title"><span>58</span>チキンベル奏者の崩壊</div></div></a><a class="thumb-card" href="#work-733888180-59" data-vimeo="733888180" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">59</div><img alt="パパの崩壊" loading="lazy"><div class="thumb-title"><span>59</span>パパの崩壊</div></div></a><a class="thumb-card" href="#work-1122731204-60" data-vimeo="1122731204" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">60</div><img alt="アソビつくせよ大人たち" loading="lazy"><div class="thumb-title"><span>60</span>アソビつくせよ大人たち</div></div></a><a class="thumb-card" href="#work-1045569950-61" data-vimeo="1045569950" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">61</div><img alt="サンケイビル LEFOND" loading="lazy"><div class="thumb-title"><span>61</span>サンケイビル LEFOND</div></div></a><a class="thumb-card" href="#work-876162744-62" data-vimeo="876162744" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">62</div><img alt="fujiya ハートチョコレート" loading="lazy"><div class="thumb-title"><span>62</span>fujiya ハートチョコレート</div></div></a><a class="thumb-card" href="#work-1179130110-63" data-vimeo="1179130110" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">63</div><img alt="サンケイビル ブランドCM" loading="lazy"><div class="thumb-title"><span>63</span>サンケイビル ブランドCM</div></div></a><a class="thumb-card" href="#work-838187930-64" data-vimeo="838187930" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">64</div><img alt="KDDIトビラ スマート漁業" loading="lazy"><div class="thumb-title"><span>64</span>KDDIトビラ スマート漁業</div></div></a><a class="thumb-card" href="#work-790805477-65" data-vimeo="790805477" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">65</div><img alt="KDDIトビラ 宇宙 -この地球上からつながらない場所をなくす。-" loading="lazy"><div class="thumb-title"><span>65</span>KDDIトビラ 宇宙 -この地球上からつながらない場所をなくす。-</div></div></a><a class="thumb-card" href="#work-838188226-66" data-vimeo="838188226" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">66</div><img alt="のどごし生 全身爽快カウントダウン" loading="lazy"><div class="thumb-title"><span>66</span>のどごし生 全身爽快カウントダウン</div></div></a><a class="thumb-card" href="#work-733887894-67" data-vimeo="733887894" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">67</div><img alt="のどごし生 今日もふつうでサイコーの唄" loading="lazy"><div class="thumb-title"><span>67</span>のどごし生 今日もふつうでサイコーの唄</div></div></a><a class="thumb-card" href="#work-733887894-68" data-vimeo="733887894" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">68</div><img alt="のどごし生 新しいをみんなに" loading="lazy"><div class="thumb-title"><span>68</span>のどごし生 新しいをみんなに</div></div></a><a class="thumb-card" href="#work-838188254-69" data-vimeo="838188254" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">69</div><img alt="ビットコインがもらえる!" loading="lazy"><div class="thumb-title"><span>69</span>ビットコインがもらえる!</div></div></a><a class="thumb-card" href="#work-838188287-70" data-vimeo="838188287" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">70</div><img alt="メルカリでビットコイン" loading="lazy"><div class="thumb-title"><span>70</span>メルカリでビットコイン</div></div></a><a class="thumb-card" href="#work-838188320-71" data-vimeo="838188320" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">71</div><img alt="メルカリ 激似の兄" loading="lazy"><div class="thumb-title"><span>71</span>メルカリ 激似の兄</div></div></a><a class="thumb-card" href="#work-733888244-72" data-vimeo="733888244" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">72</div><img alt="マックシェイクカルピス WANIMA" loading="lazy"><div class="thumb-title"><span>72</span>マックシェイクカルピス WANIMA</div></div></a><a class="thumb-card" href="#work-733888308-73" data-vimeo="733888308" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">73</div><img alt="マックシェイクメロン" loading="lazy"><div class="thumb-title"><span>73</span>マックシェイクメロン</div></div></a><a class="thumb-card" href="#work-733888410-74" data-vimeo="733888410" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">74</div><img alt="MEIKO式コーチングはじまる" loading="lazy"><div class="thumb-title"><span>74</span>MEIKO式コーチングはじまる</div></div></a><a class="thumb-card" href="#work-733888444-75" data-vimeo="733888444" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">75</div><img alt="CROSSOVER BEATS by tofubeats" loading="lazy"><div class="thumb-title"><span>75</span>CROSSOVER BEATS by tofubeats</div></div></a><a class="thumb-card" href="#work-733891352-76" data-vimeo="733891352" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">76</div><img alt="Laundrin’ ピアノ" loading="lazy"><div class="thumb-title"><span>76</span>Laundrin’ ピアノ</div></div></a><a class="thumb-card" href="#work-733891382-77" data-vimeo="733891382" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">77</div><img alt="Laundrin’ 豪邸" loading="lazy"><div class="thumb-title"><span>77</span>Laundrin’ 豪邸</div></div></a><a class="thumb-card" href="#work-733887003-78" data-vimeo="733887003" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">78</div><img alt="Diane teaser" loading="lazy"><div class="thumb-title"><span>78</span>Diane teaser</div></div></a><a class="thumb-card" href="#work-733887063-79" data-vimeo="733887063" data-categories="ALL COMMERCIAL BEAUTY"><div class="thumb-media"><div class="thumb-fallback">79</div><img alt="Diane 出会い" loading="lazy"><div class="thumb-title"><span>79</span>Diane 出会い</div></div></a><a class="thumb-card" href="#work-733887032-80" data-vimeo="733887032" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">80</div><img alt="Diane なんでだ？" loading="lazy"><div class="thumb-title"><span>80</span>Diane なんでだ？</div></div></a><a class="thumb-card" href="#work-733887130-81" data-vimeo="733887130" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">81</div><img alt="恋人" loading="lazy"><div class="thumb-title"><span>81</span>恋人</div></div></a><a class="thumb-card" href="#work-733887092-82" data-vimeo="733887092" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">82</div><img alt="母娘" loading="lazy"><div class="thumb-title"><span>82</span>母娘</div></div></a><a class="thumb-card" href="#work-733887092-83" data-vimeo="733887092" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">83</div><img alt="softbank for BIZ" loading="lazy"><div class="thumb-title"><span>83</span>softbank for BIZ</div></div></a><a class="thumb-card" href="#work-733887395-84" data-vimeo="733887395" data-categories="ALL COMMERCIAL ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">84</div><img alt="ほぼ連続6秒ドラマ" loading="lazy"><div class="thumb-title"><span>84</span>ほぼ連続6秒ドラマ</div></div></a><a class="thumb-card" href="#work-733887493-85" data-vimeo="733887493" data-categories="ALL COMMERCIAL"><div class="thumb-media"><div class="thumb-fallback">85</div><img alt="にゅ〜みん" loading="lazy"><div class="thumb-title"><span>85</span>にゅ〜みん</div></div></a><a class="thumb-card" href="#work-1254761363-86" data-vimeo="1254761363" data-categories="ALL MUSIC ENTERTAINMENT"><div class="thumb-media"><div class="thumb-fallback">86</div><img alt="GENERATIONS from EXILE TRIBE / ONE_IN_A_MILLION MV" loading="lazy"><div class="thumb-title"><span>86</span>GENERATIONS from EXILE TRIBE / ONE_IN_A_MILLION MV</div></div></a></div></div></div></section>
+<section class="work" id="work-1254183630-01" data-vimeo="1254183630" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>緑のたぬき推し越しそば2026</h2><div class="index">01</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1254183630?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
 <div class="label">DIRECTOR</div><div class="value">大岡春香</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1248250892-02" data-vimeo="1248250892" data-categories="ALL COMMERCIAL BEAUTY">
 <div class="work-head"><h2>MASH Illumination Black Friday Sale</h2><div class="index">02</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1248250892?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1248250892?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">マッシュスタイルラボ</div>
 <div class="label">DIRECTOR</div><div class="value">山口えり花</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1254234199-03" data-vimeo="1254234199" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2 class='jp'>年越しは緑のたぬき</h2><div class="index">03</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1254234199?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1254234199?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
 <div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1232263599-04" data-vimeo="1232263599" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2 class='jp'>agoda アゴダでゴーゴーだ！ 特撮</h2><div class="index">04</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1232263599?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1232263599?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">agoda</div>
 <div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1232265910-05" data-vimeo="1232265910" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき おいしいワケ</h2><div class="index">05</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1232265910?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1232265910?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
 <div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1231216235-06" data-vimeo="1231216235" data-categories="ALL COMMERCIAL BEAUTY">
 <div class="work-head"><h2>BIO HEAL BOH</h2><div class="index">06</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1231216235?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1231216235?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">CJ Japan</div>
 <div class="label">DIRECTOR</div><div class="value">小宮一郎</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1232263612-07" data-vimeo="1232263612" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2 class='jp'>agoda アゴダでゴーゴーだ！ カッパ</h2><div class="index">07</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1232263612?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1232263612?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">agoda</div>
 <div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1219437695-08" data-vimeo="1219437695" data-categories="ALL COMMERCIAL BEAUTY">
 <div class="work-head"><h2 class='jp'>TSUBAKI 艶生きる髪は、私のちから。</h2><div class="index">08</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1219437695?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1219437695?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">FineToday</div>
 <div class="label">DIRECTOR</div><div class="value">山本一磨</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1179127375-09" data-vimeo="1179127375" data-categories="ALL MUSIC ENTERTAINMENT">
 <div class="work-head"><h2 class='jp'>AKB48 名残り桜 MV</h2><div class="index">09</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1179127375?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179127375?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">AKB48</div>
 <div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1231222850-10" data-vimeo="1231222850" data-categories="ALL COMMERCIAL ENTERTAINMENT">
 <div class="work-head"><h2 class='jp'>東急エンタメイト</h2><div class="index">10</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1231222850?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1231222850?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">東急</div>
 <div class="label">DIRECTOR</div><div class="value">鈴木菜音</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1231219688-11" data-vimeo="1231219688" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2>Uber eats World Cup</h2><div class="index">11</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1231219688?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1231219688?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">Uber eats</div>
 <div class="label">DIRECTOR</div><div class="value">大江海</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1179126373-12" data-vimeo="1179126373" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2 class='jp'>マイクポップコーン ひとりじめ</h2><div class="index">12</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1179126373?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179126373?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">ジャパンフリトレー</div>
-<div class="label">DIRECTOR</div><div class="value">岩崎裕介</div></div>
+<div class="label">DIRECTOR</div><div class="value">岩崎裕介</div>
+<div class="label award-label">AWARD</div><div class="value award-value">ACC finalist</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1049234067-13" data-vimeo="1049234067" data-categories="ALL MUSIC ENTERTAINMENT">
 <div class="work-head"><h2>Kenshi Yonezu - Plazma</h2><div class="index">13</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1049234067?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1049234067?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">米津玄師</div>
 <div class="label">DIRECTOR</div><div class="value">柳沢翔</div></div>
 </section>
-<section class="work">
+<section class="work" id="work-1179130002-14" data-vimeo="1179130002" data-categories="ALL COMMERCIAL">
 <div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき 年末のつどい</h2><div class="index">14</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1179130002?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179130002?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
 <div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>ANESSA とけあうハーモニー</h2><div class="index">15</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1066575670?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1122731707-15" data-vimeo="1122731707" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき かぐや姫と月見そば</h2><div class="index">15</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1122731707?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work" id="work-1066575670-16" data-vimeo="1066575670" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>ANESSA とけあうハーモニー</h2><div class="index">16</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1066575670?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
 <div class="label">DIRECTOR</div><div class="value">堀田英仁</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>ANESSA これが、パーフェクトUV</h2><div class="index">16</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1066575751?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1066575751-17" data-vimeo="1066575751" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>ANESSA これが、パーフェクトUV</h2><div class="index">17</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1066575751?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
 <div class="label">DIRECTOR</div><div class="value">堀田英仁</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special Ver.)</h2><div class="index">17</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1179128547?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1066575690-18" data-vimeo="1066575690" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>ANESSAブランディングムービー 輝いている人は、楽しんでいる人だ</h2><div class="index">18</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1066575690?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
+<div class="label">DIRECTOR</div><div class="value">堀田英仁</div></div>
+</section>
+<section class="work" id="work-1179128547-19" data-vimeo="1179128547" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>ROF-MAO - I wanna! You wanna! (#AndroidかこってMUSIC Special</h2><div class="index">19</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179128547?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">Google</div>
 <div class="label">DIRECTOR</div><div class="value">篠田利隆</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>素材と環境でワクワクする未来を</h2><div class="index">18</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1179127007?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1179127007-20" data-vimeo="1179127007" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>素材と環境でワクワクする未来を</h2><div class="index">20</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179127007?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">新日本電工</div>
 <div class="label">DIRECTOR</div><div class="value">大江海</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>ANESSA DaySerum 太陽を味方につける</h2><div class="index">19</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/919411821?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1015550530-21" data-vimeo="1015550530" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>ここからはじまった篇 </h2><div class="index">21</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1015550530?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">SUENAGA Group</div>
+<div class="label">DIRECTOR</div><div class="value">住出健一</div></div>
+</section>
+<section class="work" id="work-919411821-22" data-vimeo="919411821" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>ANESSA DaySerum 太陽を味方につける</h2><div class="index">22</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/919411821?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
 <div class="label">DIRECTOR</div><div class="value">安田大地</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない</h2><div class="index">20</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/919414080?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-919414080-23" data-vimeo="919414080" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>ANESSA GOLDGEL 隙なく守り未来のシミまでつくらない</h2><div class="index">23</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/919414080?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">資生堂</div>
 <div class="label">DIRECTOR</div><div class="value">安田大地</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>不二家 さ、前をミルキー！</h2><div class="index">21</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/809712232?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1035104280-24" data-vimeo="1035104280" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき 年越しの問いかけ篇</h2><div class="index">24</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1035104280?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
+</section>
+<section class="work" id="work-1048481673-25" data-vimeo="1048481673" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき 真冬のかまくら篇</h2><div class="index">25</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1048481673?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
+</section>
+<section class="work" id="work-1015551917-26" data-vimeo="1015551917" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>赤いきつね緑のたぬき 秋のキャンプ篇</h2><div class="index">26</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1015551917?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">東洋水産</div>
+<div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
+</section>
+<section class="work" id="work-809712232-27" data-vimeo="809712232" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>不二家 さ、前をミルキー！</h2><div class="index">27</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/809712232?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">FUJIYA</div>
 <div class="label">DIRECTOR</div><div class="value">渡邉直</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>夢役者たち、失業する。</h2><div class="index">22</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/952287194?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1015551368-28" data-vimeo="1015551368" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>不二家 ミルキー プロダクト</h2><div class="index">28</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1015551368?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">FUJIYA</div>
+<div class="label">DIRECTOR</div><div class="value">畔柳恵輔</div></div>
+</section>
+<section class="work" id="work-1015548814-29" data-vimeo="1015548814" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>不二家 ミルキー ブランド</h2><div class="index">29</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1015548814?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">FUJIYA</div>
+<div class="label">DIRECTOR</div><div class="value">畔柳恵輔</div></div>
+</section>
+<section class="work" id="work-952287194-30" data-vimeo="952287194" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>夢役者たち、失業する。</h2><div class="index">30</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/952287194?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">コアラマットレス</div>
 <div class="label">CD</div><div class="value">杉井すみれ</div>
 <div class="label">DIRECTOR</div><div class="value">川崎拓也</div>
 <div class="label award-label">AWARD</div><div class="value award-value">BOVA2024 GOLD</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>目抜通り MV</h2><div class="index">23</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733888493?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-<div class="credits"><div class="label">CLIENT</div><div class="value">椎名林檎とトータス松本</div>
-<div class="label">DIRECTOR</div><div class="value">児玉裕一</div></div>
+<section class="work" id="work-876163008-31" data-vimeo="876163008" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>nishikawa DOWN 睡眠を愛すること</h2><div class="index">31</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/876163008?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">nishikawa</div>
+<div class="label">DIRECTOR</div><div class="value">鈴木菜音</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>チキンラーメンアクマのキムラー</h2><div class="index">24</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887863?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1035103744-32" data-vimeo="1035103744" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>nishikawa DOWN 羽毛はもっとよく眠れる篇</h2><div class="index">32</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1035103744?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">nishikawa</div>
+<div class="label">DIRECTOR</div><div class="value">倉持悠平</div></div>
+</section>
+<section class="work" id="work-838191521-33" data-vimeo="838191521" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>営業は、データ世代へ。</h2><div class="index">33</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/838191521?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">uSonar</div>
+<div class="label">DIRECTOR</div><div class="value">丸山健志</div></div>
+</section>
+<section class="work" id="work-733887863-34" data-vimeo="733887863" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>チキンラーメンアクマのキムラー</h2><div class="index">34</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887863?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">日清</div>
 <div class="label">DIRECTOR</div><div class="value">鎌谷聡次郎</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>オーサムシティクラブ クリーミージェラート</h2><div class="index">25</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733888002?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733888002-35" data-vimeo="733888002" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>オーサムシティクラブ クリーミージェラート</h2><div class="index">35</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888002?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">ハーゲンダッツ</div>
 <div class="label">DIRECTOR</div><div class="value">池田一真</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>チキンベル奏者の崩壊</h2><div class="index">26</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733888213?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-<div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
-<div class="label">DIRECTOR</div><div class="value">八木敏幸</div></div>
+<section class="work" id="work-733888064-36" data-vimeo="733888064" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>ハーゲンダッツ ネオアレンジ with EXIT</h2><div class="index">36</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888064?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ハーゲンダッツ</div>
+<div class="label">DIRECTOR</div><div class="value">荒伊玖磨</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>スプリングバレー シルクエール 幕開け</h2><div class="index">27</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/790806672?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733888130-37" data-vimeo="733888130" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>バニラ&amp;クランチショコラ</h2><div class="index">37</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888130?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ハーゲンダッツ</div>
+<div class="label">DIRECTOR</div><div class="value">淺田友梨</div></div>
+</section>
+<section class="work" id="work-790806672-38" data-vimeo="790806672" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スプリングバレー シルクエール 幕開け</h2><div class="index">38</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/790806672?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">KIRIN</div>
 <div class="label">DIRECTOR</div><div class="value">田中秀幸</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>LUX 私をすすめるのは、私。</h2><div class="index">28</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887267?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887168-39" data-vimeo="733887168" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スプリングバレー 受賞篇</h2><div class="index">39</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887168?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">KIRIN</div>
+<div class="label">DIRECTOR</div><div class="value">田中秀幸</div></div>
+</section>
+<section class="work" id="work-733887267-40" data-vimeo="733887267" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>LUX 私をすすめるのは、私。</h2><div class="index">40</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887267?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">Unilever</div>
 <div class="label">DIRECTOR</div><div class="value">渡邊哲</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>5G 登場</h2><div class="index">29</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887296?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887296-41" data-vimeo="733887296" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>5G 登場</h2><div class="index">41</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887296?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">Softbank</div>
 <div class="label">DIRECTOR</div><div class="value">柿本ケンサク</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>異能</h2><div class="index">30</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887432?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887432-42" data-vimeo="733887432" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>異能</h2><div class="index">42</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887432?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">WOWOW</div>
 <div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>大縄跳び</h2><div class="index">31</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887459?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887459-43" data-vimeo="733887459" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>大縄跳び</h2><div class="index">43</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887459?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">WOWOW</div>
 <div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>Diane 出会い</h2><div class="index">32</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887063?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
-<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
-</section>
-<section class="work">
-<div class="work-head"><h2>iPhone</h2><div class="index">33</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887368?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887368-44" data-vimeo="733887368" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2>iPhone</h2><div class="index">44</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887368?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">Softbank</div>
 <div class="label">DIRECTOR</div><div class="value">辻川幸一郎</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>スカルプD ミノキ兄弟 出会い</h2><div class="index">34</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733887637?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887637-45" data-vimeo="733887637" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スカルプD ミノキ兄弟 出会い</h2><div class="index">45</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887637?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
 <div class="label">DIRECTOR</div><div class="value">井口弘一</div>
 <div class="label award-label">AWARD</div><div class="value award-value">ACC GRANDPRIX</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>BOSS 30th また朝がくる</h2><div class="index">35</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/790807319?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-733887674-46" data-vimeo="733887674" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スカルプD ミノキ兄弟 商店街A</h2><div class="index">46</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887674?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
+<div class="label">DIRECTOR</div><div class="value">井口弘一</div></div>
+</section>
+<section class="work" id="work-733887722-47" data-vimeo="733887722" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スカルプD ミノキ兄弟 商店街B</h2><div class="index">47</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887722?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
+<div class="label">DIRECTOR</div><div class="value">井口弘一</div></div>
+</section>
+<section class="work" id="work-733887770-48" data-vimeo="733887770" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スカルプD 店頭篇</h2><div class="index">48</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887770?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
+<div class="label">DIRECTOR</div><div class="value">真田敦</div></div>
+</section>
+<section class="work" id="work-733887819-49" data-vimeo="733887819" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スカルプD 風呂篇</h2><div class="index">49</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887819?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
+<div class="label">DIRECTOR</div><div class="value">真田敦</div></div>
+</section>
+<section class="work" id="work-733887524-50" data-vimeo="733887524" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>スカルプD ティザー</h2><div class="index">50</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887524?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">アンファー</div>
+<div class="label">DIRECTOR</div><div class="value">真田敦</div></div>
+</section>
+<section class="work" id="work-790807267-51" data-vimeo="790807267" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2>BOSS 30th × TBS</h2><div class="index">51</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/790807267?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">サントリー</div>
 <div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>NEWS DIG 大雨警報篇</h2><div class="index">36</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/1018550703?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-790807319-52" data-vimeo="790807319" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>BOSS 30th また朝がくる</h2><div class="index">52</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/790807319?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">サントリー</div>
+<div class="label">DIRECTOR</div><div class="value">田中嗣久</div></div>
+</section>
+<section class="work" id="work-1018550703-53" data-vimeo="1018550703" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>NEWS DIG 大雨警報</h2><div class="index">53</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1018550703?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">TBS</div>
 <div class="label">DIRECTOR</div><div class="value">泉田岳</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>ファミマのあの曲で会話</h2><div class="index">37</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733888335?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<section class="work" id="work-1018550657-54" data-vimeo="1018550657" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>NEWS DIG 地震速報篇</h2><div class="index">54</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1018550657?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">TBS</div>
+<div class="label">DIRECTOR</div><div class="value">泉田岳</div></div>
+</section>
+<section class="work" id="work-1254762203-55" data-vimeo="1254762203" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>NEWS DIG 平和について</h2><div class="index">55</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1254762203?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">TBS</div>
+<div class="label">DIRECTOR</div><div class="value">泉田岳</div></div>
+</section>
+<section class="work" id="work-733888335-56" data-vimeo="733888335" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>ファミマのあの曲で会話</h2><div class="index">56</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888335?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 <div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
 <div class="label">DIRECTOR</div><div class="value">永井聡</div></div>
 </section>
-<section class="work">
-<div class="work-head"><h2 class='jp'>鶏と蛇と豚 MV</h2><div class="index">38</div></div>
-<div class="video"><iframe src="https://player.vimeo.com/video/733888364?title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-<div class="credits"><div class="label">CLIENT</div><div class="value">椎名林檎</div>
-<div class="label">DIRECTOR</div><div class="value">児玉裕一</div></div>
-</section></main>
+<section class="work" id="work-733888153-57" data-vimeo="733888153" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>お母さんの秘密</h2><div class="index">57</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888153?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
+<div class="label">DIRECTOR</div><div class="value">永井聡</div></div>
+</section>
+<section class="work" id="work-733888213-58" data-vimeo="733888213" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>チキンベル奏者の崩壊</h2><div class="index">58</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888213?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
+<div class="label">DIRECTOR</div><div class="value">八木敏幸</div></div>
+</section>
+<section class="work" id="work-733888180-59" data-vimeo="733888180" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>パパの崩壊</h2><div class="index">59</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888180?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ファミリーマート</div>
+<div class="label">DIRECTOR</div><div class="value">八木敏幸</div></div>
+</section>
+<section class="work" id="work-1122731204-60" data-vimeo="1122731204" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>アソビつくせよ大人たち</h2><div class="index">60</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1122731204?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">マルハン</div>
+<div class="label">DIRECTOR</div><div class="value">大江海</div></div>
+</section>
+<section class="work" id="work-1045569950-61" data-vimeo="1045569950" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>サンケイビル LEFOND</h2><div class="index">61</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1045569950?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">サンケイビル</div>
+<div class="label">DIRECTOR</div><div class="value">ウドー</div></div>
+</section>
+<section class="work" id="work-876162744-62" data-vimeo="876162744" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>fujiya ハートチョコレート</h2><div class="index">62</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/876162744?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">fujiya</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work" id="work-1179130110-63" data-vimeo="1179130110" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>サンケイビル ブランドCM</h2><div class="index">63</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1179130110?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">サンケイビル</div>
+<div class="label">DIRECTOR</div><div class="value">川崎拓也</div></div>
+</section>
+<section class="work" id="work-838187930-64" data-vimeo="838187930" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>KDDIトビラ スマート漁業</h2><div class="index">64</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/838187930?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">KDDI</div>
+<div class="label">DIRECTOR</div><div class="value">鈴木菜音</div></div>
+</section>
+<section class="work" id="work-790805477-65" data-vimeo="790805477" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>KDDIトビラ 宇宙 -この地球上からつながらない場所をなくす。-</h2><div class="index">65</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/790805477?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">KDDI</div>
+<div class="label">DIRECTOR</div><div class="value">吉田善子</div></div>
+</section>
+<section class="work" id="work-838188226-66" data-vimeo="838188226" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>のどごし生 全身爽快カウントダウン</h2><div class="index">66</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/838188226?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">キリン</div>
+<div class="label">DIRECTOR</div><div class="value">中西尚人</div></div>
+</section>
+<section class="work" id="work-733887894-67" data-vimeo="733887894" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>のどごし生 今日もふつうでサイコーの唄</h2><div class="index">67</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887894?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">キリン</div>
+<div class="label">DIRECTOR</div><div class="value">森ガキ侑大</div></div>
+</section>
+<section class="work" id="work-733887894-68" data-vimeo="733887894" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>のどごし生 新しいをみんなに</h2><div class="index">68</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887894?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">キリン</div>
+<div class="label">DIRECTOR</div><div class="value">中江和仁</div></div>
+</section>
+<section class="work" id="work-838188254-69" data-vimeo="838188254" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>ビットコインがもらえる!</h2><div class="index">69</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/838188254?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">メルカリ</div>
+<div class="label">DIRECTOR</div><div class="value">中野拓馬</div></div>
+</section>
+<section class="work" id="work-838188287-70" data-vimeo="838188287" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>メルカリでビットコイン</h2><div class="index">70</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/838188287?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">メルカリ</div>
+<div class="label">DIRECTOR</div><div class="value">中野拓馬</div></div>
+</section>
+<section class="work" id="work-838188320-71" data-vimeo="838188320" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>メルカリ 激似の兄</h2><div class="index">71</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/838188320?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">メルカリ</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work" id="work-733888244-72" data-vimeo="733888244" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>マックシェイクカルピス WANIMA</h2><div class="index">72</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888244?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">マクドナルド</div>
+<div class="label">DIRECTOR</div><div class="value">谷川英二</div></div>
+</section>
+<section class="work" id="work-733888308-73" data-vimeo="733888308" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>マックシェイクメロン</h2><div class="index">73</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888308?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">マクドナルド</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work" id="work-733888410-74" data-vimeo="733888410" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>MEIKO式コーチングはじまる</h2><div class="index">74</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888410?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">明光義塾</div>
+<div class="label">DIRECTOR</div><div class="value">金川慎一郎</div></div>
+</section>
+<section class="work" id="work-733888444-75" data-vimeo="733888444" data-categories="ALL COMMERCIAL MUSIC ENTERTAINMENT">
+<div class="work-head"><h2>CROSSOVER BEATS by tofubeats</h2><div class="index">75</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733888444?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">GORE-TEX</div>
+<div class="label">DIRECTOR</div><div class="value">荒伊玖磨</div>
+<div class="label award-label">AWARD</div><div class="value award-value">ADFEST FILM CRAFT BRONZE</div></div>
+</section>
+<section class="work" id="work-733891352-76" data-vimeo="733891352" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>Laundrin’ ピアノ</h2><div class="index">76</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733891352?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work" id="work-733891382-77" data-vimeo="733891382" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>Laundrin’ 豪邸</h2><div class="index">77</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733891382?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work" id="work-733887003-78" data-vimeo="733887003" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2>Diane teaser</h2><div class="index">78</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887003?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work" id="work-733887063-79" data-vimeo="733887063" data-categories="ALL COMMERCIAL BEAUTY">
+<div class="work-head"><h2 class='jp'>Diane 出会い</h2><div class="index">79</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887063?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work" id="work-733887032-80" data-vimeo="733887032" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>Diane なんでだ？</h2><div class="index">80</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887032?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">NatureLab</div>
+<div class="label">DIRECTOR</div><div class="value">細野ひで晃</div></div>
+</section>
+<section class="work" id="work-733887130-81" data-vimeo="733887130" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>恋人</h2><div class="index">81</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887130?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ecforce</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work" id="work-733887092-82" data-vimeo="733887092" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>母娘</h2><div class="index">82</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887092?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">ecforce</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work" id="work-733887092-83" data-vimeo="733887092" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2>softbank for BIZ</h2><div class="index">83</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887092?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">softbank</div>
+<div class="label">DIRECTOR</div><div class="value">黒田秀樹</div></div>
+</section>
+<section class="work" id="work-733887395-84" data-vimeo="733887395" data-categories="ALL COMMERCIAL ENTERTAINMENT">
+<div class="work-head"><h2 class='jp'>ほぼ連続6秒ドラマ</h2><div class="index">84</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887395?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">softbank</div>
+<div class="label">DIRECTOR</div><div class="value">有沢康博</div></div>
+</section>
+<section class="work" id="work-733887493-85" data-vimeo="733887493" data-categories="ALL COMMERCIAL">
+<div class="work-head"><h2 class='jp'>にゅ〜みん</h2><div class="index">85</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/733887493?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">カルビー</div>
+<div class="label">DIRECTOR</div><div class="value">山口剛平</div></div>
+</section>
+<section class="work" id="work-1254761363-86" data-vimeo="1254761363" data-categories="ALL MUSIC ENTERTAINMENT">
+<div class="work-head"><h2>GENERATIONS from EXILE TRIBE / ONE_IN_A_MILLION MV</h2><div class="index">86</div></div>
+<div class="video"><iframe src="https://player.vimeo.com/video/1254761363?title=0&byline=0&portrait=0&badge=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+<div class="credits"><div class="label">CLIENT</div><div class="value">LDH JAPAN</div>
+<div class="label">DIRECTOR</div><div class="value">箱守惠輔</div>
+<div class="label award-label">AWARD</div><div class="value award-value">MTV VMAJ 2020 Best Art Direction Video</div></div>
+</section>
+</main>
 <footer><span>SHO OGATA / PRODUCER</span><span>GEEK PICTURES INC.</span></footer>
-</body></html>
+
+
+
+
+<div class="profile-panel" id="profile-panel" hidden>
+<div class="profile-inner">
+<button type="button" class="profile-close" aria-label="Close profile">×</button>
+<div class="profile-kicker">PROFILE</div>
+<div class="profile-name">小形 翔 <span>SHO OGATA</span></div>
+<div class="profile-copy">
+中野区生まれ、中野区育ち。<br>
+2016年、GEEK PICTURESに参加。<br><br>
+CMを中心に、MV、Web Filmなど幅広い映像制作を手掛ける。Beauty、Entertainment、Food、Global案件など、ジャンルや規模を問わず多様なプロジェクトをプロデュース。
+</div>
+</div></div><a class="floating-top" href="#top" aria-label="ページ最上部へ戻る"><span>↑</span><span>TOP</span></a><script>
+(() => {
+  const overrideMap = {"1248250892": "assets/mash.jpg", "1254183630": "assets/oshikoshi.jpg", "1049234067": "assets/plazma.png"};
+  const cards = [...document.querySelectorAll('.thumb-card[data-vimeo]')];
+  const cache = new Map();
+  async function loadOne(card) {
+    const id=card.dataset.vimeo, img=card.querySelector('img');
+    try {
+      let url=overrideMap[id] || cache.get(id);
+      if (!url) {
+        const ep='https://vimeo.com/api/oembed.json?url='+encodeURIComponent('https://vimeo.com/'+id)+'&width=640';
+        const r=await fetch(ep); if(!r.ok) throw new Error();
+        const d=await r.json(); url=d.thumbnail_url; cache.set(id,url);
+      }
+      img.addEventListener('load',()=>img.classList.add('loaded'),{once:true}); img.src=url;
+    } catch(e) {}
+  }
+  const first=new Map(); cards.forEach(c=>{if(!first.has(c.dataset.vimeo))first.set(c.dataset.vimeo,c)});
+  Promise.all([...first.values()].map(loadOne)).then(()=>cards.forEach(c=>{const u=overrideMap[c.dataset.vimeo]||cache.get(c.dataset.vimeo);const im=c.querySelector('img');if(u&&!im.src){im.addEventListener('load',()=>im.classList.add('loaded'),{once:true});im.src=u;}}));
+
+  document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));
+    const f=btn.dataset.filter;
+    cards.forEach(c=>c.classList.toggle('filtered-out',f!=='ALL'&&!c.dataset.categories.split(' ').includes(f)));
+  }));
+
+  const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(!visible)return;
+    const id=visible.target.dataset.vimeo;
+    cards.forEach(c=>c.classList.toggle('is-active',c.dataset.vimeo===id));
+  },{threshold:[.25,.5,.75]});
+  document.querySelectorAll('.work[data-vimeo]').forEach(w=>observer.observe(w));
+
+  const panel=document.getElementById('profile-panel');
+  document.querySelector('.profile-open').addEventListener('click',()=>{panel.hidden=false;document.body.style.overflow='hidden';});
+  document.querySelector('.profile-close').addEventListener('click',()=>{panel.hidden=true;document.body.style.overflow='';});
+  panel.addEventListener('click',e=>{if(e.target===panel){panel.hidden=true;document.body.style.overflow='';}});
+})();
+</script></body></html>
