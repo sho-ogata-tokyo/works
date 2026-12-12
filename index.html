@@ -657,3 +657,107 @@ CMを中心に、MV、Web Filmなど幅広い映像制作を手掛ける。Beaut
   panel.addEventListener('click',e=>{if(e.target===panel){panel.hidden=true;document.body.style.overflow='';}});
 })();
 </script></body></html>
+<style>
+.header-meta{align-items:baseline!important}
+.header-meta .role,.header-meta .profile-open{padding-bottom:0!important;margin-bottom:0!important;line-height:1!important}
+</style>
+
+<style>
+.thumb-fallback{display:none!important}
+</style>
+
+<style>
+header{padding-bottom:clamp(62px,7vw,100px)!important}
+@media(max-width:640px){header{padding-bottom:54px!important}}
+</style>
+
+<style>
+.thumb-window{
+  overflow-x:auto!important;
+  overflow-y:hidden;
+  cursor:grab;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent);
+}
+.thumb-window::-webkit-scrollbar{display:none}
+.thumb-window.is-dragging{cursor:grabbing;user-select:none}
+.thumb-track{animation:none!important}
+@media(max-width:640px){
+  .thumb-window{touch-action:pan-y pinch-zoom}
+}
+</style>
+<script>
+(() => {
+  const win = document.querySelector('.thumb-window');
+  const track = document.querySelector('.thumb-track');
+  const firstSet = document.querySelector('.thumb-set');
+  if (!win || !track || !firstSet || win.dataset.dragInit === '1') return;
+  win.dataset.dragInit = '1';
+
+  let dragging = false;
+  let pointerId = null;
+  let startX = 0;
+  let startScroll = 0;
+  let pausedUntil = 0;
+  let lastTime = performance.now();
+
+  // About 60% of the earlier ticker speed.
+  const pxPerSecond = 16;
+
+  function loop(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+    if (!dragging && now > pausedUntil && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      win.scrollLeft += pxPerSecond * dt;
+    }
+    const loopWidth = firstSet.scrollWidth;
+    if (loopWidth > 0) {
+      if (win.scrollLeft >= loopWidth) win.scrollLeft -= loopWidth;
+      if (win.scrollLeft < 0) win.scrollLeft += loopWidth;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  win.addEventListener('pointerdown', e => {
+    dragging = true;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startScroll = win.scrollLeft;
+    win.classList.add('is-dragging');
+    win.setPointerCapture?.(pointerId);
+  });
+
+  win.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== pointerId) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 3) e.preventDefault();
+    win.scrollLeft = startScroll - dx;
+  });
+
+  function endDrag(e) {
+    if (!dragging || (e.pointerId != null && e.pointerId !== pointerId)) return;
+    dragging = false;
+    win.classList.remove('is-dragging');
+    try { win.releasePointerCapture?.(pointerId); } catch (_) {}
+    pointerId = null;
+    pausedUntil = performance.now() + 1800;
+  }
+  win.addEventListener('pointerup', endDrag);
+  win.addEventListener('pointercancel', endDrag);
+
+  // Wheel/trackpad horizontal navigation also pauses auto movement briefly.
+  win.addEventListener('wheel', () => {
+    pausedUntil = performance.now() + 1800;
+  }, {passive:true});
+
+  // Pause while hovering, preserving the previous behavior.
+  win.addEventListener('mouseenter', () => { pausedUntil = Infinity; });
+  win.addEventListener('mouseleave', () => {
+    if (!dragging) pausedUntil = performance.now() + 700;
+  });
+
+  requestAnimationFrame(loop);
+})();
+</script>
