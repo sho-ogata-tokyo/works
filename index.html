@@ -48,14 +48,17 @@ document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySel
  if(e.pointerType==='touch'){moved=false;pause=performance.now()+900;return;}
  if(e.pointerType==='mouse'&&e.button!==0)return;
  drag=true;sx=e.clientX;ss=win.scrollLeft;autoPosition=ss;moved=false;
- win.dataset.dragging='1';win.classList.add('is-dragging');
- win.setPointerCapture(e.pointerId);
+ // Do not capture a simple click: pointer capture would retarget it to the scroller.
 };
 win.onpointermove=e=>{
  if(!drag)return;
- let dx=e.clientX-sx;
- if(Math.abs(dx)>5)moved=true;
- win.scrollLeft=ss-dx;
+ const dx=e.clientX-sx;
+ if(!moved&&Math.abs(dx)>6){
+   moved=true;
+   win.dataset.dragging='1';win.classList.add('is-dragging');
+   try{win.setPointerCapture(e.pointerId)}catch(_){}
+ }
+ if(moved){win.scrollLeft=ss-dx;autoPosition=win.scrollLeft;}
 };
 function endPointer(){
  if(!drag)return;
