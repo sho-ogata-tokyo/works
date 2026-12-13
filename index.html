@@ -542,7 +542,13 @@ function loop(n){
   lastNativePosition=win.scrollLeft;
   requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop);win.addEventListener('click',e=>{let c=e.target.closest('.thumb-card');if(!c)return;if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return}pause=performance.now()+650;let t=document.querySelector(c.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',c.getAttribute('href'))}},true);
+requestAnimationFrame(loop);win.addEventListener('click',e=>{
+  const c=e.target.closest('.thumb-card');
+  if(!c)return;
+  // A drag is not a click. Ordinary clicks are handled by the modal listener below.
+  if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false;return;}
+  pause=performance.now()+650;
+},true);
 let pp=document.getElementById('profile-panel');document.querySelector('.profile-open').onclick=()=>{pp.hidden=false;document.body.style.overflow='hidden'};document.querySelector('.profile-close').onclick=()=>{pp.hidden=true;document.body.style.overflow=''};
 let vp=document.getElementById('view-all-panel');document.querySelector('.view-all-open').onclick=()=>{vp.hidden=false;document.body.style.overflow='hidden'};document.querySelector('.view-all-close').onclick=()=>{vp.hidden=true;document.body.style.overflow=''};vp.onclick=e=>{let c=e.target.closest('.view-card');if(!c)return;let t=document.querySelector(c.getAttribute('href'));if(t){e.preventDefault();vp.hidden=true;document.body.style.overflow='';setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),20)}};
 })();
